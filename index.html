@@ -129,7 +129,7 @@ main>section[hidden]{display:none}
 #res b{font:400 clamp(26px,5vw,40px)/1.1 "Young Serif",serif;display:block;margin:8px 0}
 .gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.gr div{text-align:center;padding:14px 4px;background:var(--soft);border-radius:12px;font-size:14px;line-height:1.35}.gr svg{width:52px}.gr b{display:block;font:400 19px "Young Serif",serif}@media(max-width:600px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #t3 td{min-width:38px}@media(max-width:600px){#t3{border-spacing:2px;width:100%}#t3 td{min-width:0;padding:9px 1px;font-size:13px}#t3 th{padding:4px 1px;font-size:13px}}#t3 .me{outline:3px solid #d8352a}details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;font-size:18px}summary::after{content:"+";margin-left:auto;font-size:24px}details[open] summary::after{content:"–"}
-.yrs{columns:3 210px;font-size:14px;list-style:none;padding:0}.yrs li{break-inside:avoid;padding:3px 0}
+.yrs{list-style:none;padding:0;max-width:560px}.yrs li{display:grid;grid-template-columns:4em 1fr 1fr;gap:10px;padding:7px 10px;border-radius:8px}.yrs li:nth-child(even){background:var(--soft)}.yrs small{color:var(--mut);font-size:14px;margin-left:8px}.yrs .h{font-weight:700;border-bottom:1px solid var(--line);border-radius:0}
 .dip{list-style:none;padding:0}.dip li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line)}
 </style>
 <section id="v-apren" hidden>
@@ -144,8 +144,9 @@ main>section[hidden]{display:none}
   <details><summary>El color del meu trigrama em porta sort?</summary><p>No necessàriament. Segons el llibre, ser Zhen no vol dir que el verd sigui el teu color. Els colors propis surten d'un altre càlcul, els Quatre Pilars.</p></details>
   <details><summary>D'on ve aquest mètode?</summary><p>La llegenda l'atribueix a Yi Xing (673–727), monjo budista chan, astrònom i conseller de la cort Tang. L'emperador Xuan Zong li hauria demanat un mètode fals per despistar els estrangers, i ell en va fer un de senzill però fonamentat.</p><p>El seu text no s'ha conservat. El sistema es coneix pel <i>Yangzhai Shishu</i>, de l'època Ming, i pel <i>Bazhai Mingjing</i>, atribuït al taoista Ruo Guan, de l'època Qing. En xinès es diu Bazhai, i també el trobaràs com a Yigua o Vuit Mansions.</p></details>
   <details><summary>Les estrelles i l'Óssa Major</summary><ul class="dip" id="dip"></ul></details>
-  <details><summary>Taula d'anys, 1924–2023</summary><ul class="yrs" id="yrs"></ul></details>
-  <details><summary>Què surt del PDF i què no</summary><p>Els càlculs, les taules i els consells surten del capítol 10, «The Eight Houses, Part 1», pàgines 114–125, explicats amb paraules pròpies. He afegit els caràcters xinesos i el càlcul de l'inici de l'any solar.</p><p>El llibre es contradiu en un punt: H1 és una relació «poc satisfactòria» a la regla, però «dolenta» a l'exemple de Zhen i Kun. L'app segueix la regla.</p><p>No hi són el trigrama de la casa, els remeis amb les cinc fases ni les portes i finestres, perquè són en altres capítols.</p></details></div>
+  <details><summary>Taula d'anys del llibre, 1924–2023</summary><ul class="yrs" id="yrs"></ul></details>
+  <details id="cont"><summary>Continuació de la taula, 2024–2100</summary><p>El llibre s'atura el 2023. L'ordre es repeteix cada nou anys, i aquí segueix igual. Els nascuts abans de l'any nou solar, a principis de febrer, compten l'any anterior.</p><ul class="yrs" id="yrs2"></ul></details>
+  <details><summary>Què surt del PDF i què no</summary><p>Els càlculs, les taules i els consells surten del capítol 10, «The Eight Houses, Part 1», pàgines 114–125, explicats amb paraules pròpies. He afegit els caràcters xinesos, el càlcul de l'inici de l'any solar i els anys a partir del 2024.</p><p>El llibre es contradiu en un punt: H1 és una relació «poc satisfactòria» a la regla, però «dolenta» a l'exemple de Zhen i Kun. L'app segueix la regla.</p><p>No hi són el trigrama de la casa, els remeis amb les cinc fases ni les portes i finestres, perquè són en altres capítols.</p></details></div>
   <p class="mut sm">El feng shui és una tradició cultural sense base científica. No substitueix cap consell mèdic, legal o econòmic.</p>
  </div></div>
 </section>
@@ -278,7 +279,7 @@ function compare(){if(!val(A))A=S.p[0]?'p'+S.p[0].id:'g3';if(!val(B))B=S.p[1]?'p
  $('ver').innerHTML=c(a)+`<div class="m"><span class="code ${s}">${s}</span><h2>${VER[s]}</h2><p style="margin-inline:auto">${ST[s].k}. ${same?'Sou del mateix grup.':'Sou de grups oposats.'}</p></div>`+c(b);
  $('scale').innerHTML=SC.map(([k,t,f])=>`<li class="${f}${k.includes(s)?' on':''}">${t}</li>`).join('')}
 $('ca').onchange=e=>{A=e.target.value;compare()};$('cb').onchange=e=>{B=e.target.value;compare()};
-function fits(){const p=me(),g=gua(p),Y=Array.from({length:71},(_,i)=>1940+i),ys=(k,s)=>Y.filter(y=>guaY(y,s)===k).map(y=>`<span style="white-space:nowrap">${y}</span>`).join(', ');
+function fits(){const p=me(),g=gua(p),Y=Array.from({length:91},(_,i)=>1940+i),ys=(k,s)=>Y.filter(y=>guaY(y,s)===k).map(y=>`<span style="white-space:nowrap">${y}</span>`).join(', ');
  $('ft').textContent=p===EX?'Amb qui encaixa un home del 1954':`Amb qui encaixa ${p.n}`;
  $('fits').innerHTML=SK.map(s=>{const k=byD[dirOf(g,s)],q=S.p.filter(x=>x!==p&&gua(x)===k);return`<div class="star"><span class="code ${s}">${s}</span><div><h3>${VER[s]}</h3>${q.length?`<p><b>${q.map(x=>esc(x.n)).join(', ')}</b></p>`:''}<p class="sm"><b>Homes:</b> ${ys(k,'m')}</p><p class="sm"><b>Dones:</b> ${ys(k,'f')}</p></div><b>${G[k].n}</b></div>`}).join('')}
 function people(){fits();$('list').innerHTML=S.p.map(p=>{const g=gua(p);return`<div class="per"><span style="color:var(--blue)">${tri(G[g].l)}</span><span><b>${esc(p.n)}</b><br><span class="mut sm">${G[g].n} ${g}, ${p.d} ${MES[p.m-1]} ${p.y}</span></span><button class="b o" data-e="${esc(p.id)}">Edita</button><button class="b o" data-x="${esc(p.id)}" aria-label="Elimina ${esc(p.n)}">✕</button></div>`}).join('')||'<p>Encara no hi ha ningú. Afegeix-t’hi i després la família, els amics o la gent de la feina.</p>';
@@ -303,7 +304,8 @@ let L='000';function lab(){const g=gua(me()),l=G[g].l,s=SK.find(k=>ST[k].c===L),
 $('lines').onclick=e=>{const b=e.target.closest('[data-l]');if(b){const i=b.dataset.l;L=[...L].map((c,k)=>k==i?1-c:c).join('');lab();$('lines').querySelector(`[data-l="${i}"]`).focus()}};$('rec').onclick=e=>{const c=e.target.dataset.c;if(c){L=c;lab()}};
 const gr=a=>a.map(g=>`<div><span style="color:var(--blue)">${tri(G[g].l)}</span><b>${G[g].n} ${g}</b>${G[g].d}, ${G[g].p}<br>${G[g].f}</div>`).join('');$('ge').innerHTML=gr(EAST);$('gw').innerHTML=gr(WEST);
 $('dip').innerHTML=SK.map(k=>`<li><b>${ST[k].n}</b><span>${ST[k].o}</span></li>`).join('');
-$('yrs').innerHTML=Array.from({length:100},(_,i)=>1924+i).map(y=>`<li><b>${y}</b> home ${G[guaY(y,'m')].n} ${guaY(y,'m')}, dona ${G[guaY(y,'f')].n} ${guaY(y,'f')}</li>`).join('');
+const yl=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i).map(y=>{const c=s=>{const g=guaY(y,s);return`<span>${G[g].n} ${g}<small>${G[g].p}</small></span>`};return`<li><b>${y}</b>${c('m')}${c('f')}</li>`}).join(''),yh='<li class="h"><b>Any</b><span>Home</span><span>Dona</span></li>';
+$('yrs').innerHTML=yh+yl(1924,2023);$('yrs2').innerHTML=yh+yl(2024,2100);
 function table(){const m=gua(me());$('t3').innerHTML=`<tr><th></th>${ORD.map(g=>`<th>${G[g].n}<br>${g}</th>`).join('')}</tr>`+SK.map(s=>`<tr><th>${s}</th>${ORD.map(g=>`<td class="${s}${g===m?' me':''}">${dirOf(g,s)}</td>`).join('')}</tr>`).join('')}
 // ---------- disc: arrossegar, tocar, brúixola
 {const sv=$('plate');let on=false,a0,h0,mv,dn;const an=e=>{const r=sv.getBoundingClientRect();return Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI};
