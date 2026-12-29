@@ -114,10 +114,11 @@ main>section[hidden]{display:none}
 .scroll{overflow-x:auto}table{border-collapse:separate;border-spacing:3px}th{font-weight:600;text-align:center;padding:6px 4px;font-size:14px}td{border-radius:8px;text-align:center;font-weight:700;padding:9px 4px;min-width:36px}th.name{text-align:left;white-space:nowrap}
 </style>
 <section id="v-persones" hidden>
- <div class="field band" style="padding-top:14px"><div class="in"><h1>Com us porteu?</h1><p>Tria dues persones, o dos trigrames.</p>
+ <div class="field band" style="padding-top:14px"><div class="in"><h1>Sou compatibles?</h1><p>Tria dues persones, o dos trigrames.</p>
   <div id="cmp"><select id="ca" aria-label="Primera persona"></select><select id="cb" aria-label="Segona persona"></select></div>
   <div id="ver" aria-live="polite"></div><ul class="scale" id="scale"></ul></div></div>
- <div class="band"><div class="in"><h2>Les teves persones</h2><div id="list" class="mt"></div><button class="b mt" data-add>Afegeix una persona</button><p class="mut sm" id="where"></p>
+ <div class="band"><div class="in"><h2 id="ft"></h2><p>De més a menys afinitat, amb els anys de naixement de cada trigrama.</p><div class="stars" id="fits"></div><p class="mut sm">Si algú va néixer al gener o a principis de febrer, compta l'any anterior. Per afinar-ho, afegeix-lo a sota amb la data completa.</p></div></div>
+ <div class="band" style="background:var(--soft)"><div class="in"><h2>Les teves persones</h2><div id="list" class="mt"></div><button class="b mt" data-add>Afegeix una persona</button><p class="mut sm" id="where"></p>
   <div id="mat"></div>
   <p class="mut sm">Val per a parella, família, amics o feina. És una lectura tradicional per fer-hi pensar, no pas una raó per triar o deixar ningú.</p></div></div>
 </section>
@@ -160,7 +161,7 @@ dialog{border:0;border-radius:18px;padding:22px;width:min(440px,calc(100vw - 32p
 <nav aria-label="Seccions">
 <a href="#bruixola"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Brúixola</a>
 <a href="#espai"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3zM9 20v-6h6v6"/></svg>Espai</a>
-<a href="#persones"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9.500" r="2.500"/><path d="M2 20c0-4 2.500-6 6-6s6 2 6 6zM17 14.500c3 0 5 1.500 5 4.500h-5"/></svg>Persones</a>
+<a href="#persones"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9.500" r="2.500"/><path d="M2 20c0-4 2.500-6 6-6s6 2 6 6zM17 14.500c3 0 5 1.500 5 4.500h-5"/></svg>Compatibilitat</a>
 <a href="#apren"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h6.500M13.500 12H20M4 18h16"/></svg>Aprèn</a></nav>
 <dialog id="dlg" aria-labelledby="dt"><form id="form" novalidate><h2 id="dt">Afegeix una persona</h2>
 <div class="f"><label for="fn">Nom</label><input id="fn" maxlength="24" autocomplete="off"></div>
@@ -270,14 +271,17 @@ function advice(){$('zex').hidden=JSON.stringify(S.z)!==JSON.stringify(def().z);
 $('casa').onchange=e=>{const d=e.target.dataset.z;if(e.target.value)S.z[d]=e.target.value;else delete S.z[d];advice();save()};
 // ---------- persones
 const VER={F1:'Excel·lent',F2:'Excel·lent',F3:'Molt bona',F4:'Bona',H1:'Poc satisfactòria',H2:'Dolenta',H3:'Desastrosa',H4:'Desastrosa'},SC=[['F1 F2','Excel·lent','F1'],['F3','Molt bona','F3'],['F4','Bona','F4'],['H1','Poc satisfactòria','H1'],['H2','Dolenta','H2'],['H3 H4','Desastrosa','H4']];
-let A='g3',B='g4';const val=v=>{const p=v[0]==='p'&&S.p.find(p=>'p'+p.id===v);return p?{n:p.n,g:gua(p)}:G[v.slice(1)]&&v[0]==='g'?{n:G[v.slice(1)].n,g:+v.slice(1)}:null};
+let A='',B='';const val=v=>{const p=v[0]==='p'&&S.p.find(p=>'p'+p.id===v);return p?{n:p.n,g:gua(p)}:G[v.slice(1)]&&v[0]==='g'?{n:G[v.slice(1)].n,g:+v.slice(1)}:null};
 function compare(){if(!val(A))A=S.p[0]?'p'+S.p[0].id:'g3';if(!val(B))B=S.p[1]?'p'+S.p[1].id:'g4';
  const op=v=>(S.p.length?`<optgroup label="Persones">${S.p.map(p=>`<option value="p${esc(p.id)}"${v==='p'+p.id?' selected':''}>${esc(p.n)}</option>`).join('')}</optgroup>`:'')+`<optgroup label="Trigrames">${ORD.map(g=>`<option value="g${g}"${v==='g'+g?' selected':''}>${G[g].n} (${g})</option>`).join('')}</optgroup>`;
  $('ca').innerHTML=op(A);$('cb').innerHTML=op(B);const a=val(A),b=val(B),s=star(a.g,G[b.g].d),same=EAST.includes(a.g)===EAST.includes(b.g),c=x=>`<div class="g">${tri(G[x.g].l,'#fff')}<b>${esc(x.n)}</b><br>${G[x.g].n===x.n?G[x.g].p:G[x.g].n+' '+x.g}</div>`;
  $('ver').innerHTML=c(a)+`<div class="m"><span class="code ${s}">${s}</span><h2>${VER[s]}</h2><p style="margin-inline:auto">${ST[s].k}. ${same?'Sou del mateix grup.':'Sou de grups oposats.'}</p></div>`+c(b);
  $('scale').innerHTML=SC.map(([k,t,f])=>`<li class="${f}${k.includes(s)?' on':''}">${t}</li>`).join('')}
 $('ca').onchange=e=>{A=e.target.value;compare()};$('cb').onchange=e=>{B=e.target.value;compare()};
-function people(){$('list').innerHTML=S.p.map(p=>{const g=gua(p);return`<div class="per"><span style="color:var(--blue)">${tri(G[g].l)}</span><span><b>${esc(p.n)}</b><br><span class="mut sm">${G[g].n} ${g}, ${p.d} ${MES[p.m-1]} ${p.y}</span></span><button class="b o" data-e="${esc(p.id)}">Edita</button><button class="b o" data-x="${esc(p.id)}" aria-label="Elimina ${esc(p.n)}">✕</button></div>`}).join('')||'<p>Encara no hi ha ningú. Afegeix-t’hi i després la família, els amics o la gent de la feina.</p>';
+function fits(){const p=me(),g=gua(p),Y=Array.from({length:71},(_,i)=>1940+i),ys=(k,s)=>Y.filter(y=>guaY(y,s)===k).map(y=>`<span style="white-space:nowrap">${y}</span>`).join(', ');
+ $('ft').textContent=p===EX?'Amb qui encaixa un home del 1954':`Amb qui encaixa ${p.n}`;
+ $('fits').innerHTML=SK.map(s=>{const k=byD[dirOf(g,s)],q=S.p.filter(x=>x!==p&&gua(x)===k);return`<div class="star"><span class="code ${s}">${s}</span><div><h3>${VER[s]}</h3>${q.length?`<p><b>${q.map(x=>esc(x.n)).join(', ')}</b></p>`:''}<p class="sm"><b>Homes:</b> ${ys(k,'m')}</p><p class="sm"><b>Dones:</b> ${ys(k,'f')}</p></div><b>${G[k].n}</b></div>`}).join('')}
+function people(){fits();$('list').innerHTML=S.p.map(p=>{const g=gua(p);return`<div class="per"><span style="color:var(--blue)">${tri(G[g].l)}</span><span><b>${esc(p.n)}</b><br><span class="mut sm">${G[g].n} ${g}, ${p.d} ${MES[p.m-1]} ${p.y}</span></span><button class="b o" data-e="${esc(p.id)}">Edita</button><button class="b o" data-x="${esc(p.id)}" aria-label="Elimina ${esc(p.n)}">✕</button></div>`}).join('')||'<p>Encara no hi ha ningú. Afegeix-t’hi i després la família, els amics o la gent de la feina.</p>';
  $('mat').innerHTML=S.p.length>2?`<h2 class="mt">Tothom amb tothom</h2><div class="scroll" style="margin-top:12px"><table><tr><th></th>${S.p.map(p=>`<th>${esc(p.n)}</th>`).join('')}</tr>${S.p.map(p=>`<tr><th class="name">${esc(p.n)}</th>${S.p.map(q=>{const s=star(gua(p),G[gua(q)].d);return p===q?'<td></td>':`<td class="${s}">${s}</td>`}).join('')}</tr>`).join('')}</table></div>`:''}
 let last,tt;$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e)return open(S.p.find(p=>p.id===b.dataset.e));const i=S.p.findIndex(p=>p.id===b.dataset.x);last=[i,S.p[i]];S.p.splice(i,1);save();all();$('toast').firstElementChild.textContent=last[1].n+' eliminat de la llista';$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)};
 $('toast').lastElementChild.onclick=()=>{S.p.splice(last[0],0,last[1]);$('toast').hidden=true;save();all()};
@@ -319,6 +323,6 @@ all();route();
 const FF=['fn','fd','fm','fy'],hot=window.claude?.hot;hot?.snapshot?.(()=>({S,A,B,L,f:$('dlg').open?{e:ed?.id||'',v:FF.map(i=>$(i).value),s:rad('sx')||'',o:$('lim').hidden?'':rad('yr')}:null}));
 hot?.ready?.(d=>{if(!d?.S)return;S=clean(d.S);A=d.A;B=d.B;L=d.L;all();if(d.f){open(S.p.find(p=>p.id===d.f.e));FF.forEach((i,k)=>$(i).value=d.f.v[k]);if(d.f.s)$('s'+d.f.s).checked=true;lim();if(d.f.o)$(d.f.o==='-1'?'y0':'y1').checked=true}});
 (async()=>{try{if(!window.claude?.use)return;const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;ref=db.doc('data/users/'+id+'/vuitcases');
- ref.onSnapshot(s=>{if(s.metadata?.fromCache)return;const first=!ready;ready=true;where(1);if(s.exists){const r=clean(s.data());if(first&&dirty){const ids=new Set(S.p.map(p=>p.id));S.p=[...r.p.filter(p=>!ids.has(p.id)),...S.p];all()}else if(!dirty&&!busy&&JSON.stringify(r)!==JSON.stringify(S)){S=r;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}all()}}if(dirty)push()},()=>where(0))}catch{}})();
+ ref.onSnapshot(s=>{if(s.metadata?.fromCache)return;const first=!ready;ready=true;where(1);if(s.exists){const r=clean(s.data());if(first&&dirty){const ids=new Set(S.p.map(p=>p.id));S.p=[...r.p.filter(p=>!ids.has(p.id)),...S.p];all()}else if(!dirty&&!busy&&JSON.stringify(r)!==JSON.stringify(S)){S=r;A=B='';try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}all()}}if(dirty)push()},()=>where(0))}catch{}})();
 }
 </script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
