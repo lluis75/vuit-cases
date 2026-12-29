@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><title>Vuit Cases</title>
+<meta name="claude:search" content="App de feng shui en català segons el sistema de les Vuit Cases (Bazhai). Calcula el trigrama personal, mostra les quatre direccions favorables i les quatre desfavorables en un disc luopan que gira, orienta el llit i l'escriptori en un plànol, repassa les zones de casa i compara la compatibilitat entre persones. Aspecte de porcellana blanca i blau cobalt. També: ming gua, kua number calculator, eight mansions compass.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#1c3fa3">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E4%B9%BE%E5%9D%A4%E9%9C%87%E5%9D%8E%E8%89%AE%E5%B7%BD%E7%A6%BB%E5%85%91%E5%85%AB%E5%AE%85&display=swap">
+<style>
+/* Porcellana blanca i blau cobalt; el vermell de segell només marca el que tens al davant */
+:root{color-scheme:light dark;--field:light-dark(#1c3fa3,#122565);--bg:light-dark(#fff,#0a1130);--ink:light-dark(#101a3a,#e9eefc);--mut:light-dark(#4c5678,#aab6db);--soft:light-dark(#e8eefc,#17234f);--line:light-dark(#c6d2f1,#2c3b74);--blue:light-dark(#1c3fa3,#9db8ff);--seal:light-dark(#cf2f24,#ff7a6c);--grey:light-dark(#e6e7eb,#2a2e40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(25px,4vw,34px)}h3{font-size:20px}p{margin:.5em 0;max-width:66ch}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.field{background:var(--field);color:#fff}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+.b{min-height:44px;border:0;border-radius:10px;padding:10px 18px;font-weight:600;background:var(--blue);color:var(--bg)}
+.b.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+select,input:not([type=range]){min-height:44px;width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#d8352a}
+:focus-visible{outline:3px solid #ff8d80;outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);align-items:center}.mt{margin-top:24px}.mut{color:var(--mut)}.sm{font-size:14px}
+.han{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
+.code{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;font-weight:700;font-size:16px}
+.F1{background:#143089;color:#fff}.F2{background:#2a50b8;color:#fff}.F3{background:#456ed0;color:#fff}.F4{background:#a9c1f5;color:#0c1c55}
+.H1{background:#e4e5e8;color:#30343e}.H2{background:#cfd1d6;color:#30343e}.H3{background:#b1b4bc;color:#1f222a}.H4{background:#666b78;color:#fff}
+svg text{font-family:Figtree,system-ui,sans-serif}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{padding:14px max(5vw,16px) 0;margin-bottom:-1px}.top .in{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;align-items:center}
+.top b{font:400 21px "Young Serif",serif;flex:none;margin-right:10px}
+.chip{flex:none;min-height:44px;border-radius:22px;border:1.5px solid #ffffff80;background:none;color:#fff;padding:6px 16px;font-weight:600}
+.chip[aria-pressed=true]{background:#fff;color:#1c3fa3;border-color:#fff}
+main>section[hidden]{display:none}
+#ex{background:#ffffff1f;border-radius:12px;padding:12px 14px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}#ex[hidden]{display:none}
+#ex .b,.white{background:#fff;color:#1c3fa3}
+#plate{width:100%;max-width:520px;display:block;margin:auto;user-select:none;-webkit-user-select:none}
+#ring{cursor:grab;touch-action:none}#ring.anim{transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+#look{display:flex;gap:14px;align-items:center;margin:18px 0 4px;min-height:92px}#look .code{width:62px;height:62px;font-size:22px;box-shadow:0 0 0 2px #fff}
+#look strong{display:block;font:400 23px/1.15 "Young Serif",serif}
+#look span:last-child{line-height:1.4}
+.pair{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){#hero{gap:12px}#hero>div{display:contents}#who{order:-1}#whop{order:9;margin:0}#look{margin:0}#plate{max-width:min(100%,56vh)}#livep{margin:0}#head{margin-top:-10px}}
+</style>
+<header class="field top"><div class="in"><b>Vuit Cases</b><span id="chips" style="display:contents"></span></div></header>
+<main>
+<section id="v-bruixola">
+ <div class="field band" style="padding-top:14px"><div class="in">
+  <div id="ex"><span>Exemple del llibre: home nascut el 1954.</span><button class="b" data-add>Posa la teva data</button></div>
+  <div class="two" id="hero">
+   <svg id="plate" viewBox="-200 -212 400 424" role="img" aria-label="Disc de les vuit direccions"></svg>
+   <div>
+    <h1 id="who"></h1><p id="whop"></p>
+    <div id="look" aria-live="polite"></div>
+    <label for="head">Cap on mires: <b id="deg"></b></label>
+    <input type="range" id="head" min="0" max="359" step="1">
+    <div class="pair"><button class="b white" id="live" hidden>Usa la brúixola del mòbil</button></div>
+    <p class="sm" id="livep">Arrossega l'anell o toca una direcció. Per saber on mires de debò, obre la brúixola del telèfon i copia-hi els graus.</p>
+   </div>
+  </div></div></div>
+
+<style>
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}@media(max-width:760px){.uses{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:flex;gap:6px}.steps li{flex:1;border-radius:12px;padding:12px 6px;text-align:center;line-height:1.25}.steps li:first-child{flex:1.7}
+.steps b{display:block;font:400 25px "Young Serif",serif}.steps small{font-size:13px;font-weight:600}
+.stars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin-top:18px}@media(max-width:760px){.stars{grid-template-columns:minmax(0,1fr)}}
+.star{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;padding:16px 0;border-top:1px solid var(--line);align-items:start}.star p{margin:.2em 0 0}.star>b{font:400 24px "Young Serif",serif}
+.calc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding:0;list-style:none}.calc li{background:var(--bg);border-radius:12px;padding:12px 16px;flex:1 1 170px}.calc b{display:block;font:400 21px "Young Serif",serif;color:var(--blue)}.calc li:last-child{background:var(--field);color:#fff}.calc li:last-child b{color:#fff}
+</style>
+ <div class="band"><div class="in">
+  <div class="uses">
+   <div><h2>Per treballar, mira cap <span id="w1"></span></h2><ol class="steps" id="work"></ol><p class="mut">És la direcció cap on tens la cara quan seus. F4 també és favorable, però pot portar son o ganes d'ajornar les coses.</p></div>
+   <div><h2>Per dormir, la coroneta cap <span id="s1"></span></h2><ol class="steps" id="sleep"></ol><p class="mut">El capçal del llit va en aquesta direcció. F1 queda l'última perquè la ment no para i pot costar agafar el son.</p></div>
+  </div>
+  <h2 style="margin-top:44px">Les teves vuit estrelles errants</h2>
+  <div class="stars" id="stars"></div>
+ </div></div>
+ <div class="band" style="background:var(--soft)"><div class="in"><h2>D'on surt el número</h2><ol class="calc" id="calc"></ol><p id="calcn"></p></div></div>
+</section>
+
+<style>
+#room{width:100%;max-width:540px;display:block;margin:auto;user-select:none;-webkit-user-select:none}.fur{cursor:grab;touch-action:none}
+.card{border-top:1px solid #ffffff55;padding:16px 0}.card .r{display:flex;gap:12px;align-items:center}.card h3{flex:1}.card .code{box-shadow:0 0 0 2px #fff}
+.card p{margin:.4em 0 .7em}.rot{width:48px;padding:0;font-size:22px;line-height:1}
+.mini{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+#casa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:620px}
+.cell{border-radius:12px;padding:10px 8px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}.cell b{font:400 22px "Young Serif",serif}.cell .t{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.cell select{padding:4px 2px 4px 6px;border:0;background:#fff;color:#101a3a;border-radius:8px;color-scheme:light}.cell.c{background:var(--soft);align-items:center;justify-content:center;text-align:center;font-size:14px}
+#adv{list-style:none;padding:0;margin:0}#adv li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+</style>
+<section id="v-espai" hidden>
+ <div class="field band" style="padding-top:14px"><div class="in"><h1>Orienta el llit i l'escriptori</h1>
+  <div class="two mt" style="align-items:start">
+   <div><svg id="room" viewBox="-34 -34 388 388" role="img" aria-label="Plànol de l'habitació"></svg>
+    <label for="north">La paret de dalt del plànol mira cap a: <b id="nlab"></b></label><input type="range" id="north" min="0" max="359" step="1"></div>
+   <div><div id="fur"></div>
+    <div class="pair"><button class="b white" id="best">Troba la millor posició</button><button class="b o" id="undo" disabled>Desfés</button></div>
+    <p class="sm">Busca la millor orientació paral·lela a les parets. Abans de moure mobles, tingues en compte també portes i finestres: el llibre hi insisteix, però ho explica en un altre capítol.</p></div>
+  </div></div></div>
+ <div class="band"><div class="in"><h2>Les zones de casa teva</h2><p>Situa't al centre de casa i digues què hi ha a cada direcció. <span id="zex">Ara hi ha un exemple: canvia'l pel teu cas.</span></p>
+  <div class="two mt" style="align-items:start"><div id="casa"></div><div><ul id="adv"></ul></div></div>
+  <p class="mut sm">Aquesta lectura és segons el trigrama de la persona triada. El trigrama de la casa és al capítol següent del llibre, que no surt al PDF.</p></div></div>
+</section>
+
+<style>
+#cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:640px}
+#ver{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:26px}#ver .g{text-align:center;width:clamp(74px,18vw,150px)}#ver .g svg{width:100%;display:block}#ver .m{text-align:center}#ver .m h2{font-size:clamp(25px,6vw,50px)}#ver .code{margin:0 auto 10px;box-shadow:0 0 0 2px #fff}
+.scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:26px 0 0;padding:0;list-style:none}.scale li{border-radius:8px;padding:8px 4px;text-align:center;font-size:13px;line-height:1.2;font-weight:600;display:flex;flex-direction:column;justify-content:center}.scale li.on{box-shadow:0 0 0 3px #fff,0 0 0 6px #d8352a}@media(max-width:600px){.scale{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.per{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.per svg{width:44px}.per button{padding:8px 12px}
+.scroll{overflow-x:auto}table{border-collapse:separate;border-spacing:3px}th{font-weight:600;text-align:center;padding:6px 4px;font-size:14px}td{border-radius:8px;text-align:center;font-weight:700;padding:9px 4px;min-width:36px}th.name{text-align:left;white-space:nowrap}
+</style>
+<section id="v-persones" hidden>
+ <div class="field band" style="padding-top:14px"><div class="in"><h1>Com us porteu?</h1><p>Tria dues persones, o dos trigrames.</p>
+  <div id="cmp"><select id="ca" aria-label="Primera persona"></select><select id="cb" aria-label="Segona persona"></select></div>
+  <div id="ver" aria-live="polite"></div><ul class="scale" id="scale"></ul></div></div>
+ <div class="band"><div class="in"><h2>Les teves persones</h2><div id="list" class="mt"></div><button class="b mt" data-add>Afegeix una persona</button><p class="mut sm" id="where"></p>
+  <div id="mat"></div>
+  <p class="mut sm">Val per a parella, família, amics o feina. És una lectura tradicional per fer-hi pensar, no pas una raó per triar o deixar ningú.</p></div></div>
+</section>
+
+<style>
+#lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;max-width:760px}
+.ln{display:block;width:100%;height:52px;padding:8px 0;border:0;background:none;color:#fff}.ln i{display:block;height:100%;border-radius:4px;background:#fff}.ln.y i{background:linear-gradient(90deg,#fff 42%,#0000 42% 58%,#fff 58%)}.ln.ch i{filter:drop-shadow(0 0 0 #d8352a);background:#ff8d80}.ln.y.ch i{background:linear-gradient(90deg,#ff8d80 42%,#0000 42% 58%,#ff8d80 58%)}
+#res b{font:400 clamp(26px,5vw,40px)/1.1 "Young Serif",serif;display:block;margin:8px 0}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.gr div{text-align:center;padding:14px 4px;background:var(--soft);border-radius:12px;font-size:14px;line-height:1.35}.gr svg{width:52px}.gr b{display:block;font:400 19px "Young Serif",serif}@media(max-width:600px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#t3 td{min-width:38px}@media(max-width:600px){#t3{border-spacing:2px;width:100%}#t3 td{min-width:0;padding:9px 1px;font-size:13px}#t3 th{padding:4px 1px;font-size:13px}}#t3 .me{outline:3px solid #d8352a}details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;font-size:18px}summary::after{content:"+";margin-left:auto;font-size:24px}details[open] summary::after{content:"–"}
+.yrs{columns:3 210px;font-size:14px;list-style:none;padding:0}.yrs li{break-inside:avoid;padding:3px 0}
+.dip{list-style:none;padding:0}.dip li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+</style>
+<section id="v-apren" hidden>
+ <div class="field band" style="padding-top:14px"><div class="in"><h1>Canvia les línies, canvia la sort</h1><p>Cada direcció surt de girar línies del teu trigrama: sencera és yang, partida és yin. Toca-les i mira on vas a parar.</p>
+  <div id="lab" class="mt"><div id="lines"></div><div id="res" aria-live="polite"></div></div><div class="pair mt" id="rec"></div></div></div>
+ <div class="band"><div class="in">
+  <h2>Dues famílies de quatre</h2><p>Si ets d'un grup, les seves quatre direccions t'afavoreixen i les de l'altre no. La gent del mateix grup acostuma a avenir-se més.</p>
+  <h3 class="mt">Grup de l'Est</h3><div class="gr" id="ge"></div><h3 class="mt">Grup de l'Oest</h3><div class="gr" id="gw"></div>
+  <h2 style="margin-top:44px">La taula sencera</h2><p>Busca la columna del teu número. El requadre vermell marca la persona triada.</p><div class="scroll"><table id="t3"></table></div>
+  <div style="margin-top:36px">
+  <details><summary>Quin any compta si vaig néixer al gener o al febrer?</summary><p>El feng shui fa servir el calendari solar xinès, que comença el 3, 4 o 5 de febrer, a mig camí entre el solstici d'hivern i l'equinocci de primavera. Si vas néixer entre l'1 de gener i el 2 de febrer, compta l'any anterior.</p><p>Per als dies 3, 4 i 5 el llibre remet a una taula que no és al PDF. L'app calcula el moment astronòmic de l'inici de l'any i et deixa canviar-lo a mà.</p></details>
+  <details><summary>El color del meu trigrama em porta sort?</summary><p>No necessàriament. Segons el llibre, ser Zhen no vol dir que el verd sigui el teu color. Els colors propis surten d'un altre càlcul, els Quatre Pilars.</p></details>
+  <details><summary>D'on ve aquest mètode?</summary><p>La llegenda l'atribueix a Yi Xing (673–727), monjo budista chan, astrònom i conseller de la cort Tang. L'emperador Xuan Zong li hauria demanat un mètode fals per despistar els estrangers, i ell en va fer un de senzill però fonamentat.</p><p>El seu text no s'ha conservat. El sistema es coneix pel <i>Yangzhai Shishu</i>, de l'època Ming, i pel <i>Bazhai Mingjing</i>, atribuït al taoista Ruo Guan, de l'època Qing. En xinès es diu Bazhai, i també el trobaràs com a Yigua o Vuit Mansions.</p></details>
+  <details><summary>Les estrelles i l'Óssa Major</summary><ul class="dip" id="dip"></ul></details>
+  <details><summary>Taula d'anys, 1924–2023</summary><ul class="yrs" id="yrs"></ul></details>
+  <details><summary>Què surt del PDF i què no</summary><p>Els càlculs, les taules i els consells surten del capítol 10, «The Eight Houses, Part 1», pàgines 114–125, explicats amb paraules pròpies. He afegit els caràcters xinesos i el càlcul de l'inici de l'any solar.</p><p>El llibre es contradiu en un punt: H1 és una relació «poc satisfactòria» a la regla, però «dolenta» a l'exemple de Zhen i Kun. L'app segueix la regla.</p><p>No hi són el trigrama de la casa, els remeis amb les cinc fases ni les portes i finestres, perquè són en altres capítols.</p></details></div>
+  <p class="mut sm">El feng shui és una tradició cultural sense base científica. No substitueix cap consell mèdic, legal o econòmic.</p>
+ </div></div>
+</section>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}nav a{flex:1;max-width:170px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:600}nav a[aria-current]{color:var(--blue)}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}nav a[aria-current] svg{fill:var(--soft)}
+dialog{border:0;border-radius:18px;padding:22px;width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#060b22b0}dialog label,dialog legend{font-weight:600;font-size:15px}dialog .f{margin-top:14px}
+.d3{display:grid;grid-template-columns:1fr 1.7fr 1.3fr;gap:8px}fieldset{border:0;padding:0;margin:14px 0 0}.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}.seg label{display:flex;align-items:center;gap:8px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px}.seg label:has(:checked){border-color:var(--blue);background:var(--soft)}.seg input{width:18px;min-height:18px;height:18px;accent-color:#1c3fa3;flex:none}
+#err{color:var(--seal);font-weight:600;min-height:1.5em;margin:8px 0}#lim{background:var(--soft);border-radius:12px;padding:12px;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:78px;translate:-50% 0;z-index:6;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}#toast[hidden]{display:none}#toast button{min-height:44px;border:0;background:none;font-weight:700;text-decoration:underline}
+</style>
+<nav aria-label="Seccions">
+<a href="#bruixola"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Brúixola</a>
+<a href="#espai"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3zM9 20v-6h6v6"/></svg>Espai</a>
+<a href="#persones"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9.500" r="2.500"/><path d="M2 20c0-4 2.500-6 6-6s6 2 6 6zM17 14.500c3 0 5 1.500 5 4.500h-5"/></svg>Persones</a>
+<a href="#apren"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h6.500M13.500 12H20M4 18h16"/></svg>Aprèn</a></nav>
+<dialog id="dlg" aria-labelledby="dt"><form id="form" novalidate><h2 id="dt">Afegeix una persona</h2>
+<div class="f"><label for="fn">Nom</label><input id="fn" maxlength="24" autocomplete="off"></div>
+<fieldset><legend>Data de naixement</legend><div class="d3"><input id="fd" inputmode="numeric" placeholder="Dia" aria-label="Dia" maxlength="2"><select id="fm" aria-label="Mes"></select><input id="fy" inputmode="numeric" placeholder="Any" aria-label="Any" maxlength="4"></div></fieldset>
+<fieldset><legend>Fórmula</legend><div class="seg"><label><input type="radio" name="sx" value="m" id="sm">Home</label><label><input type="radio" name="sx" value="f" id="sf">Dona</label></div></fieldset>
+<div id="lim" hidden><div id="limt" class="sm"></div><div class="seg"><label><input type="radio" name="yr" value="-1" id="y0"><span id="y0t"></span></label><label><input type="radio" name="yr" value="0" id="y1"><span id="y1t"></span></label></div></div>
+<p id="err" role="alert"></p><div class="pair"><button class="b">Desa</button><button type="button" class="b o" id="cancel">Cancel·la</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button>Desfés</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),mod=(a,n=360)=>((a%n)+n)%n;
+// ---------- dades del llibre. Línies de baix a dalt: 1 yang, 0 yin
+const G={1:{n:'Kan',h:'坎',l:'010',d:'N',p:'Aigua',f:'fill mitjà'},2:{n:'Kun',h:'坤',l:'000',d:'SO',p:'Terra',f:'mare'},3:{n:'Zhen',h:'震',l:'100',d:'E',p:'Fusta',f:'fill gran'},4:{n:'Xun',h:'巽',l:'011',d:'SE',p:'Fusta',f:'filla gran'},6:{n:'Qian',h:'乾',l:'111',d:'NO',p:'Metall',f:'pare'},7:{n:'Dui',h:'兑',l:'110',d:'O',p:'Metall',f:'filla petita'},8:{n:'Gen',h:'艮',l:'001',d:'NE',p:'Terra',f:'fill petit'},9:{n:'Li',h:'离',l:'101',d:'S',p:'Foc',f:'filla mitjana'}};
+const EAST=[3,4,1,9],WEST=[6,2,8,7],ORD=[...EAST,...WEST],DIR=['N','NE','E','SE','S','SO','O','NO'],
+DN={N:'el nord',NE:'el nord-est',E:"l'est",SE:'el sud-est',S:'el sud',SO:'el sud-oest',O:"l'oest",NO:'el nord-oest'},AL=d=>DN[d].startsWith('el')?'al'+DN[d].slice(2):'a '+DN[d];
+const ST={F1:{n:'Sheng Qi',t:'Qi de vida',p:'Fusta',c:'001',k:'Prosperitat i respecte',x:'La millor direcció per a negocis, estudi i qualsevol cosa important.',o:'Tan Lang, el llop voraç'},
+F2:{n:'Yan Nian',t:'Anys perllongats',p:'Metall',c:'111',k:'Longevitat i parella',x:'Afavoreix una vida llarga i les relacions amoroses.',o:'Wu Qu, el militar'},
+F3:{n:'Tian Yi',t:'Metge celestial',p:'Terra',c:'110',k:'Salut i harmonia',x:'Afavoreix la bona salut i el tracte harmoniós amb els altres.',o:'Ju Men, la gran porta'},
+F4:{n:'Fu Wei',t:'Posició ajupida',p:'Fusta',c:'000',k:'Pau i estabilitat',x:'La teva pròpia direcció. És on es dorm millor.',o:'Zuo Fu i You Bi, els dos assistents'},
+H1:{n:'Hou Hai',t:'Infortuni',p:'Terra',c:'100',k:'Accidents i discussions',x:"La menys dolenta de les quatre. Es nota sobretot a l'entrada o al dormitori.",o:'Lu Cun, la prosperitat reservada'},
+H2:{n:'Liu Sha',t:'Sis dimonis',p:'Aigua',c:'101',k:'Males trobades i ruptures',x:"S'associa a gent malintencionada, embolics sexuals i relacions que fracassen.",o:'Wen Qu, els erudits'},
+H3:{n:'Wu Gui',t:'Cinc fantasmes',p:'Foc',c:'011',k:'Plets, foc i accidents',x:"S'associa a incendis, accidents i a l'abandó d'amics i família.",o:'Lian Zhen, la castedat'},
+H4:{n:'Jue Ming',t:'Final de la vida',p:'Metall',c:'010',k:'Malaltia i mala sort',x:'La més desfavorable. Passa-hi el mínim de temps i evita-hi entrades i dormitoris.',o:"Po Jun, l'exèrcit destructor"}},SK=Object.keys(ST);
+const byL={};for(const k in G)byL[G[k].l]=+k;
+const byD={};for(const k in G)byD[G[k].d]=+k;
+const xor=(a,b)=>[...a].map((c,i)=>c===b[i]?0:1).join('');
+const star=(g,d)=>SK.find(k=>ST[k].c===xor(G[g].l,G[byD[d]].l)),dirOf=(g,s)=>G[byL[xor(G[g].l,ST[s].c)]].d;
+const dAt=a=>DIR[Math.round(mod(a)/45)%8],ang=d=>DIR.indexOf(d)*45;
+const MES=['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
+const red=n=>{while(n>9)n=[...String(n)].reduce((a,b)=>a+ +b,0);return n};
+const guaY=(y,s)=>{const r=s==='m'?red(11-red(y)):red(red(y)+4);return r===5?(s==='m'?2:8):r};
+// inici de l'any solar: longitud aparent del Sol = 315°
+function lichun(y){const lon=t=>{const T=(t/864e5+2440587.5+69/86400-2451545)/36525,r=Math.PI/180,M=(357.52911+35999.05029*T)*r,L=280.46646+36000.76983*T+(1.914602-.004817*T)*Math.sin(M)+.019993*Math.sin(2*M)+.000289*Math.sin(3*M);return mod(L-.00569-.00478*Math.sin((125.04-1934.136*T)*r))};
+ let a=Date.UTC(y,1,1),b=Date.UTC(y,1,8);for(let i=0;i<40;i++){const m=(a+b)/2;lon(m)<315?a=m:b=m}return new Date(a)}
+const solar=p=>{if(p.m>2||(p.m===2&&p.d>5))return p.y;if(p.m===1||p.d<3)return p.y-1;if(p.o===0||p.o===-1)return p.y+p.o;return p.d<lichun(p.y).getUTCDate()?p.y-1:p.y};
+const gua=p=>guaY(solar(p),p.s);
+// ---------- estat
+const EX={id:'ex',n:'Exemple',d:1,m:7,y:1954,s:'m'},ROOMS=['','Entrada','Dormitori','Despatx','Sala','Menjador','Cuina','Bany','Altres'],KEY='vuitcases1';
+const def=()=>({p:[],me:'',h:0,n:0,bed:{x:76,y:66,r:0},desk:{x:236,y:226,r:90},z:{N:'Dormitori',S:'Entrada',E:'Despatx',O:'Bany'}});
+const num=(v,a,b,d)=>Number.isFinite(v)?Math.min(b,Math.max(a,v)):d;
+function clean(o){const b=def();if(!o||typeof o!=='object')return b;const q=(k)=>({x:num(o[k]?.x,0,320,b[k].x),y:num(o[k]?.y,0,320,b[k].y),r:num(o[k]?.r,0,359,b[k].r)});
+ const p=(Array.isArray(o.p)?o.p:[]).filter(e=>e&&e.id&&e.y>=1900&&e.y<=2100&&e.m>=1&&e.m<=12&&e.d>=1&&e.d<=31&&/^[mf]$/.test(e.s)).map(e=>({id:String(e.id),n:String(e.n||'').slice(0,24),d:+e.d,m:+e.m,y:+e.y,s:e.s,o:e.o===0||e.o===-1?e.o:null}));
+ const z={};if(o.z&&typeof o.z==='object')for(const d of DIR)if(ROOMS.includes(o.z[d]))z[d]=o.z[d];return{p,me:String(o.me||''),h:num(o.h,0,359,0),n:num(o.n,0,359,0),bed:q('bed'),desk:q('desk'),z:o.z?z:b.z}}
+let S;try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{S=def()}
+let ref=null,ready=false,dirty=false,busy=false,tm;
+function save(){dirty=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}clearTimeout(tm);tm=setTimeout(push,700)}
+async function push(){if(!ref||!ready||!dirty)return;if(busy){tm=setTimeout(push,700);return}busy=true;dirty=false;try{await ref.set(JSON.parse(JSON.stringify(S)))}catch{dirty=true;where(0)}busy=false}
+const where=on=>$('where').textContent=on?'Es desa al teu compte. Només ho veus tu.':'Es desa en aquest navegador.';where(0);
+const me=()=>S.p.find(p=>p.id===S.me)||S.p[0]||EX;
+// ---------- dibuix
+const tri=(l,c='currentColor')=>`<svg viewBox="0 0 60 48" aria-hidden="true" fill="${c}">${[2,1,0].map((i,k)=>l[i]==='1'?`<rect x="3" y="${4+k*15}" width="54" height="10" rx="1.500"/>`:`<rect x="3" y="${4+k*15}" width="23" height="10" rx="1.500"/><rect x="34" y="${4+k*15}" width="23" height="10" rx="1.500"/>`).join('')}</svg>`;
+const FILL={F1:'#143089',F2:'#2a50b8',F3:'#456ed0',F4:'#a9c1f5',H1:'#eceef2',H2:'#d9dbe0',H3:'#bfc2ca',H4:'#666b78'},TX={F1:'#fff',F2:'#fff',F3:'#fff',F4:'#0c1c55',H1:'#30343e',H2:'#30343e',H3:'#1f222a',H4:'#fff'};
+const pt=(r,a)=>[(r*Math.sin(a*Math.PI/180)).toFixed(2),(-r*Math.cos(a*Math.PI/180)).toFixed(2)];
+const seg=(r,R,a,b)=>`M${pt(R,a)}A${R} ${R} 0 0 1 ${pt(R,b)}L${pt(r,b)}A${r} ${r} 0 0 0 ${pt(r,a)}Z`;
+function plate(){const g=gua(me()),T=G[g];let o='<defs><radialGradient id="pg" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe4f8"/></radialGradient></defs><circle cx="7" cy="10" r="197" fill="#0a1a55" opacity=".45"/><circle r="197" fill="url(#pg)"/><g id="ring"><circle r="197" fill="#0000"/>';
+ for(let i=0;i<40;i++)o+=`<g transform="rotate(${i*9}) translate(0 -178)" fill="none" stroke="#2a50b8" stroke-width="1.500"><path d="M-13 5a13 13 0 0 1 26 0M-8.500 5a8.500 8.500 0 0 1 17 0M-4 5a4 4 0 0 1 8 0"/></g>`;
+ o+='<circle r="193" fill="none" stroke="#143089" stroke-width="2.500"/><circle r="171" fill="none" stroke="#143089" stroke-width="1.500"/>';
+ for(let i=0;i<72;i++)o+=`<path d="M0-170v${i%9?5:9}" transform="rotate(${i*5})" stroke="#143089" stroke-width="${i%9?1:2}"/>`;
+ DIR.forEach((d,i)=>{const s=star(g,d),t=G[byD[d]];o+=`<g data-d="${d}"><path d="${seg(74,160,i*45-22.1,i*45+22.1)}" fill="${FILL[s]}"/><g transform="rotate(${i*45})" fill="${TX[s]}" text-anchor="middle"><text y="-130" font-size="25" font-weight="700">${d}</text><text y="-110" font-size="16" font-weight="600">${s}</text><g transform="translate(-14 -101) scale(.47 .44)">${tri(t.l,TX[s]).replace(/<\/?svg[^>]*>/g,'')}</g></g></g>`});
+ o+=`</g><circle r="67" fill="#fff" stroke="#143089" stroke-width="3"/><circle r="61" fill="none" stroke="#143089"/><text class="han" y="8" font-size="64" text-anchor="middle" fill="#143089" style="font-family:'Ma Shan Zheng','Kaiti SC',serif">${T.h}</text><text y="38" font-size="18" font-weight="700" text-anchor="middle" fill="#143089">${T.n} ${g}</text><path d="M0-158-11-206H11Z" fill="#d8352a" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/>`;
+ $('plate').innerHTML=o;turn(S.h)}
+let shown=0;
+function turn(h,anim){S.h=mod(Math.round(h));const r=$('ring');if(anim)r.classList.add('anim');else r.classList.remove('anim');shown+=mod(-S.h-shown+180)-180;r.style.transform=`rotate(${shown}deg)`;
+ const g=gua(me()),d=dAt(S.h),s=star(g,d),z=ST[s];$('head').value=S.h;$('deg').textContent=`${d}, ${S.h}°`;$('look').innerHTML=`<span class="code ${s}">${s}</span><span><strong>${s[0]==='F'?"T'afavoreix":'Millor evitar-la'}: ${z.k.toLowerCase()}</strong>${z.n}, «${z.t.toLowerCase()}»</span>`}
+const WR=['F1','F2','F3','F4'],SR=['F4','F3','F2','F1'];
+function compass(){const p=me(),g=gua(p),T=G[g],E=EAST.includes(g);$('ex').hidden=p!==EX;
+ $('who').textContent=(p===EX?'El trigrama és ':p.n+', ets ')+T.n;$('whop').textContent=`Número ${g}, fase ${T.p}, grup de l'${E?'Est':'Oest'}. A la família dels trigrames és ${/^filla? /.test(T.f)?(T.f.startsWith('filla')?'la ':'el '):T.f==='pare'?'el ':'la '}${T.f}.`;
+ plate();$('w1').textContent=AL(dirOf(g,'F1'));$('s1').textContent=AL(dirOf(g,'F4'));
+ $('work').innerHTML=WR.map(s=>`<li class="${s}"><b>${dirOf(g,s)}</b><small>${s}</small></li>`).join('');$('sleep').innerHTML=SR.map(s=>`<li class="${s}"><b>${dirOf(g,s)}</b><small>${s}</small></li>`).join('');
+ $('stars').innerHTML=[0,4,1,5,2,6,3,7].map(i=>{const s=SK[i],z=ST[s];return`<div class="star" style="order:${innerWidth<=760?i:0}"><span class="code ${s}">${s}</span><div><h3>${z.k}</h3><p>${z.x}</p><p class="mut sm">${z.n}, «${z.t.toLowerCase()}», fase ${z.p}</p></div><b>${dirOf(g,s)}</b></div>`}).join('');
+ const y=solar(p),a=[...String(y)].map(Number),c=[],su=a.reduce((x,k)=>x+k,0),r=red(su);c.push(['Suma les xifres de l’any',a.join(' + ')+' = '+su]);
+ const chain=n=>{let o=[];while(n>9){const q=[...String(n)].map(Number),t=q.reduce((x,k)=>x+k,0);o.push(q.join(' + ')+' = '+t);n=t}return o.join(', ')};if(su>9)c.push(['Redueix a una xifra',chain(su)]);
+ const q=p.s==='m'?11-r:r+4;c.push([p.s==='m'?'Resta d’11 (home)':'Suma-hi 4 (dona)',(p.s==='m'?`11 − ${r}`:`${r} + 4`)+' = '+q]);if(q>9)c.push(['Torna a reduir',chain(q)]);if(red(q)===5)c.push(['El 5 no té trigrama',p.s==='m'?'Home: 5 → 2':'Dona: 5 → 8']);c.push(['El teu trigrama',T.n+' '+g]);
+ $('calc').innerHTML=c.map(([t,v])=>`<li>${t}<b>${v}</b></li>`).join('');$('calcn').textContent=y!==p.y?`Va néixer el ${p.d} de ${MES[p.m-1]} del ${p.y}, abans de l'any nou solar, i per això compta el ${y}.`:''}
+// ---------- habitació
+const HW={bed:[44,58],desk:[42,42]};
+const ext=(k,r)=>{const[a,b]=HW[k],t=r*Math.PI/180,c=Math.abs(Math.cos(t)),s=Math.abs(Math.sin(t));return[a*c+b*s,a*s+b*c]};
+const fit=k=>{const f=S[k],[x,y]=ext(k,f.r);f.x=num(f.x,x+3,317-x,160);f.y=num(f.y,y+3,317-y,160)};
+const BED='<rect x="-44" y="-58" width="88" height="116" rx="7" fill="#0a1a55" opacity=".25" transform="translate(4 5)"/><rect x="-44" y="-58" width="88" height="116" rx="7" fill="#fff" stroke="#143089" stroke-width="2.500"/><rect x="-44" y="-58" width="88" height="9" rx="3" fill="#143089"/><rect x="-37" y="-44" width="34" height="23" rx="6" fill="#dbe4f8" stroke="#143089"/><rect x="3" y="-44" width="34" height="23" rx="6" fill="#dbe4f8" stroke="#143089"/><path d="M-43-10H43V50a7 7 0 0 1-7 7H-36a7 7 0 0 1-7-7Z" fill="#456ed0"/><path d="M-43-10H43V4H-43Z" fill="#a9c1f5"/><path d="M-30 18q15 9 30 0t30 0M-30 36q15 9 30 0t30 0" fill="none" stroke="#fff" stroke-width="1.500" opacity=".7"/>',
+DESK='<rect x="-42" y="-42" width="84" height="44" rx="5" fill="#0a1a55" opacity=".25" transform="translate(4 5)"/><rect x="-42" y="-42" width="84" height="44" rx="5" fill="#2a50b8" stroke="#143089" stroke-width="2.500"/><rect x="-19" y="-36" width="38" height="6" rx="2" fill="#fff"/><rect x="-17" y="-22" width="34" height="12" rx="2" fill="#dbe4f8"/><rect x="-20" y="10" width="40" height="32" rx="10" fill="#dbe4f8" stroke="#143089" stroke-width="2"/><ellipse cy="22" rx="17" ry="9" fill="#456ed0"/><circle cy="19" r="8.500" fill="#101a3a"/>';
+const RT={bed:SR,desk:WR},SAY={bed:{F4:'La millor per descansar.',F3:'Segona opció per dormir.',F2:'Tercera opció per dormir.',F1:'Favorable, però massa activa: pot costar agafar el son.'},desk:{F1:'La millor per treballar i estudiar.',F2:'Segona opció per treballar.',F3:'Tercera opció per treballar.',F4:'Favorable, però pot portar son o ganes d’ajornar.'}};
+function room(){fit('bed');fit('desk');const g=gua(me());let o='<rect x="-6" y="-6" width="332" height="332" rx="6" fill="#0c1f63"/><rect width="320" height="320" fill="#e8eefc"/>';for(let i=1;i<8;i++)o+=`<path d="M${i*40} 0V320" stroke="#c6d2f1"/>`;
+ DIR.forEach((d,i)=>{const a=(i*45-S.n)*Math.PI/180,x=Math.sin(a),y=-Math.cos(a),m=172/Math.max(Math.abs(x),Math.abs(y)),s=star(g,d);o+=`<g transform="translate(${160+x*m} ${160+y*m})"><circle r="19" fill="${FILL[s]}" stroke="#fff" stroke-width="2"/><text y="5.500" font-size="15" font-weight="700" text-anchor="middle" fill="${TX[s]}">${d}</text></g>`});
+ for(const k of['desk','bed']){const f=S[k];o+=`<g class="fur" data-k="${k}" transform="translate(${f.x} ${f.y}) rotate(${f.r})">${k==='bed'?BED:DESK}<path d="M0-${k==='bed'?46:12}V-${k==='bed'?78:66}M-9-${k==='bed'?68:56} 0-${k==='bed'?80:68} 9-${k==='bed'?68:56}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M0-${k==='bed'?46:12}V-${k==='bed'?78:66}M-9-${k==='bed'?68:56} 0-${k==='bed'?80:68} 9-${k==='bed'?68:56}" fill="none" stroke="#d8352a" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+ $('room').innerHTML=o;$('north').value=S.n;$('nlab').textContent=`${dAt(S.n)}, ${S.n}°`;for(const k of['bed','desk'])verdict(k)}
+function verdict(k){const g=gua(me()),d=dAt(S.n+S[k].r),s=star(g,d),ot=S.p.filter(p=>p.id!==me().id);$('c-'+k).className='code '+s;$('c-'+k).textContent=s;
+ $('p-'+k).textContent=`${k==='bed'?'El cap apunta':'Mires'} cap ${AL(d)}. `+(SAY[k][s]||`${ST[s].k}. Millor girar-lo.`);$('o-'+k).textContent=ot.length?'Per als altres: '+ot.map(p=>`${p.n} ${star(gua(p),d)}`).join(', '):''}
+$('fur').innerHTML=[['bed','Llit'],['desk','Escriptori']].map(([k,t])=>`<div class="card"><div class="r"><span id="c-${k}"></span><h3>${t}</h3><button class="b o rot" data-r="${k}" data-v="-45" aria-label="Gira ${t} a l'esquerra">↺</button><button class="b o rot" data-r="${k}" data-v="45" aria-label="Gira ${t} a la dreta">↻</button></div><p id="p-${k}" aria-live="polite"></p><div class="mini" id="o-${k}"></div></div>`).join('');
+let hist=[];const keep=()=>{hist.push(JSON.stringify([S.bed,S.desk,S.n]));hist=hist.slice(-40);$('undo').disabled=false};
+$('fur').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;keep();const f=S[b.dataset.r];f.r=mod(f.r+ +b.dataset.v);room();save()};
+$('undo').onclick=()=>{const h=hist.pop();if(h)[S.bed,S.desk,S.n]=JSON.parse(h);$('undo').disabled=!hist.length;room();save()};
+$('best').onclick=()=>{keep();const g=gua(me()),rk=(k,r)=>{const i=RT[k].indexOf(star(g,dAt(S.n+r)));return i<0?9:i};
+ for(const k of['bed','desk'])S[k].r=[0,90,180,270].sort((a,b)=>rk(k,a)-rk(k,b))[0];
+ const v=r=>[Math.round(Math.sin(r*Math.PI/180)),-Math.round(Math.cos(r*Math.PI/180))],[bx,by]=v(S.bed.r);
+ // capçal contra la paret, escriptori a la banda contrària
+ S.bed.x=bx?160+bx*160:78;S.bed.y=by?160+by*160:78;S.desk.x=bx?160-bx*92:242;S.desk.y=by?160-by*92:242;room();save()};
+$('north').addEventListener('pointerdown',keep);$('north').oninput=e=>{S.n=+e.target.value;room();save()};
+{let k,sx,sy;const sv=$('room'),at=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)*388/r.width,(e.clientY-r.top)*388/r.height]};
+sv.addEventListener('pointerdown',e=>{const t=e.target.closest('.fur');if(!t)return;k=t.dataset.k;keep();const[x,y]=at(e);sx=x-S[k].x;sy=y-S[k].y;e.preventDefault()});
+addEventListener('pointermove',e=>{if(!k)return;const[x,y]=at(e);S[k].x=x-sx;S[k].y=y-sy;fit(k);sv.querySelector(`[data-k=${k}]`).setAttribute('transform',`translate(${S[k].x} ${S[k].y}) rotate(${S[k].r})`)});
+for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(k){k=null;save()}})}
+// ---------- casa
+function casa(){const g=gua(me());$('casa').innerHTML=['NO','N','NE','O','','E','SO','S','SE'].map(d=>{if(!d)return'<div class="cell c">Tu,<br>al centre</div>';const s=star(g,d);return`<div class="cell ${s}"><div class="t"><b>${d}</b>${s}</div><select id="z-${d}" data-z="${d}" aria-label="Què hi ha ${AL(d)}">${ROOMS.map(r=>`<option value="${r}"${(S.z[d]||'')===r?' selected':''}>${r||'Tria…'}</option>`).join('')}</select></div>`}).join('');advice()}
+function advice(){$('zex').hidden=JSON.stringify(S.z)!==JSON.stringify(def().z);const g=gua(me()),it=DIR.filter(d=>S.z[d]).map(d=>[d,S.z[d],star(g,d)]).sort((a,b)=>SK.indexOf(b[2])-SK.indexOf(a[2]));
+ $('adv').innerHTML=it.map(([d,r,s])=>{const key=r==='Entrada'||r==='Dormitori';let t;if(s==='H4')t=key?"És la zona que el llibre recomana evitar com a entrada o dormitori.":'La zona més desfavorable: passa-hi el mínim de temps.';else if(s[0]==='H')t=`${ST[s].k}. `+(key?'Aquí és on més es nota.':'No és on et convé passar més hores.');else t=`${ST[s].k}. `+(r==='Dormitori'&&s==='F1'?'Bona zona, però fes que el cap no hi apunti.':'Bona zona per a tu.');return`<li><span class="code ${s}">${s}</span><span><b>${r}, ${AL(d)}</b><br>${t}</span></li>`}).join('')||'<li>Encara no has situat cap espai.</li>'}
+$('casa').onchange=e=>{const d=e.target.dataset.z;if(e.target.value)S.z[d]=e.target.value;else delete S.z[d];advice();save()};
+// ---------- persones
+const VER={F1:'Excel·lent',F2:'Excel·lent',F3:'Molt bona',F4:'Bona',H1:'Poc satisfactòria',H2:'Dolenta',H3:'Desastrosa',H4:'Desastrosa'},SC=[['F1 F2','Excel·lent','F1'],['F3','Molt bona','F3'],['F4','Bona','F4'],['H1','Poc satisfactòria','H1'],['H2','Dolenta','H2'],['H3 H4','Desastrosa','H4']];
+let A='g3',B='g4';const val=v=>{const p=v[0]==='p'&&S.p.find(p=>'p'+p.id===v);return p?{n:p.n,g:gua(p)}:G[v.slice(1)]&&v[0]==='g'?{n:G[v.slice(1)].n,g:+v.slice(1)}:null};
+function compare(){if(!val(A))A=S.p[0]?'p'+S.p[0].id:'g3';if(!val(B))B=S.p[1]?'p'+S.p[1].id:'g4';
+ const op=v=>(S.p.length?`<optgroup label="Persones">${S.p.map(p=>`<option value="p${esc(p.id)}"${v==='p'+p.id?' selected':''}>${esc(p.n)}</option>`).join('')}</optgroup>`:'')+`<optgroup label="Trigrames">${ORD.map(g=>`<option value="g${g}"${v==='g'+g?' selected':''}>${G[g].n} (${g})</option>`).join('')}</optgroup>`;
+ $('ca').innerHTML=op(A);$('cb').innerHTML=op(B);const a=val(A),b=val(B),s=star(a.g,G[b.g].d),same=EAST.includes(a.g)===EAST.includes(b.g),c=x=>`<div class="g">${tri(G[x.g].l,'#fff')}<b>${esc(x.n)}</b><br>${G[x.g].n===x.n?G[x.g].p:G[x.g].n+' '+x.g}</div>`;
+ $('ver').innerHTML=c(a)+`<div class="m"><span class="code ${s}">${s}</span><h2>${VER[s]}</h2><p style="margin-inline:auto">${ST[s].k}. ${same?'Sou del mateix grup.':'Sou de grups oposats.'}</p></div>`+c(b);
+ $('scale').innerHTML=SC.map(([k,t,f])=>`<li class="${f}${k.includes(s)?' on':''}">${t}</li>`).join('')}
+$('ca').onchange=e=>{A=e.target.value;compare()};$('cb').onchange=e=>{B=e.target.value;compare()};
+function people(){$('list').innerHTML=S.p.map(p=>{const g=gua(p);return`<div class="per"><span style="color:var(--blue)">${tri(G[g].l)}</span><span><b>${esc(p.n)}</b><br><span class="mut sm">${G[g].n} ${g}, ${p.d} ${MES[p.m-1]} ${p.y}</span></span><button class="b o" data-e="${esc(p.id)}">Edita</button><button class="b o" data-x="${esc(p.id)}" aria-label="Elimina ${esc(p.n)}">✕</button></div>`}).join('')||'<p>Encara no hi ha ningú. Afegeix-t’hi i després la família, els amics o la gent de la feina.</p>';
+ $('mat').innerHTML=S.p.length>2?`<h2 class="mt">Tothom amb tothom</h2><div class="scroll" style="margin-top:12px"><table><tr><th></th>${S.p.map(p=>`<th>${esc(p.n)}</th>`).join('')}</tr>${S.p.map(p=>`<tr><th class="name">${esc(p.n)}</th>${S.p.map(q=>{const s=star(gua(p),G[gua(q)].d);return p===q?'<td></td>':`<td class="${s}">${s}</td>`}).join('')}</tr>`).join('')}</table></div>`:''}
+let last,tt;$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e)return open(S.p.find(p=>p.id===b.dataset.e));const i=S.p.findIndex(p=>p.id===b.dataset.x);last=[i,S.p[i]];S.p.splice(i,1);save();all();$('toast').firstElementChild.textContent=last[1].n+' eliminat de la llista';$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)};
+$('toast').lastElementChild.onclick=()=>{S.p.splice(last[0],0,last[1]);$('toast').hidden=true;save();all()};
+function chips(){const m=me();$('chips').innerHTML=S.p.map(p=>`<button class="chip" data-p="${esc(p.id)}" aria-pressed="${p===m}">${esc(p.n)}</button>`).join('')+'<button class="chip" data-add aria-label="Afegeix una persona">+ Persona</button>'}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){S.me=b.dataset.p;save();all()}});
+// ---------- formulari
+$('fm').innerHTML='<option value="">Mes</option>'+MES.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');let ed=null;
+const rad=n=>document.querySelector(`[name=${n}]:checked`)?.value;
+const read=()=>({d:+$('fd').value,m:+$('fm').value,y:+$('fy').value});
+let limKey='';function lim(p){const q=read(),on=q.m===2&&q.d>=3&&q.d<=5&&q.y>=1900&&q.y<=2100;$('lim').hidden=!on;if(!on){limKey='';return}const k=q.d+'-'+q.y;if(k===limKey)return;limKey=k;const t=lichun(q.y),o=p?.o??(q.d<t.getUTCDate()?-1:0);$('limt').textContent=`L'any solar del ${q.y} va començar el ${t.getUTCDate()} de febrer cap a les ${t.getUTCHours()} h (UTC). Si vas néixer abans, compta l'any anterior.`;$('y0t').textContent=q.y-1;$('y1t').textContent=q.y;$(o?'y0':'y1').checked=true}
+function open(p){ed=p||null;$('dt').textContent=p?'Edita':S.p.length?'Afegeix una persona':'Quan vas néixer?';$('fn').value=p?.n||'';$('fd').value=p?.d||'';$('fm').value=p?.m||'';$('fy').value=p?.y||'';$('sm').checked=p?.s==='m';$('sf').checked=p?.s==='f';$('err').textContent='';limKey='';lim(p);$('dlg').showModal()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-add]'))open()});$('cancel').onclick=()=>$('dlg').close();$('form').addEventListener('input',e=>{if(e.target.name!=='yr')lim()});
+$('form').onsubmit=e=>{e.preventDefault();const q=read(),n=$('fn').value.trim(),s=rad('sx'),dt=new Date(q.y,q.m-1,q.d),er=t=>$('err').textContent=t;if(!n)return er('Escriu un nom.');if(!(q.y>=1900&&q.y<=2100)||dt.getMonth()!==q.m-1||dt.getDate()!==q.d)return er('Revisa la data: dia, mes i any amb quatre xifres.');if(!s)return er('Tria home o dona: el càlcul és diferent.');
+ const p={id:ed?.id||'x'+Date.now().toString(36),n,...q,s,o:$('lim').hidden?null:+rad('yr')};if(ed&&S.p.some(x=>x.id===ed.id))S.p=S.p.map(x=>x.id===ed.id?p:x);else{S.p.push(p);if(S.p.length===1){S.me=p.id;A='p'+p.id}else if(S.p.length===2){A='p'+S.p[0].id;B='p'+p.id}}save();$('dlg').close();all()};
+// ---------- aprèn
+let L='000';function lab(){const g=gua(me()),l=G[g].l,s=SK.find(k=>ST[k].c===L),r=byL[xor(l,L)];$('lines').innerHTML=[2,1,0].map(i=>{const v=xor(l,L)[i];return`<button class="ln ${v==='0'?'y':''} ${L[i]==='1'?'ch':''}" data-l="${i}" aria-label="Línia ${i+1}, ${v==='1'?'yang':'yin'}"><i></i></button>`}).join('');
+ const c=[0,1,2].filter(i=>L[i]==='1').map(i=>i+1);$('res').innerHTML=`<span class="code ${s}" style="box-shadow:0 0 0 2px #fff">${s}</span><b>${G[r].n}, ${DN[G[r].d]}</b>${c.length?`Des de ${G[g].n}, canviant ${c.length>1?'les línies '+c.join(', ').replace(/, (\d)$/,' i $1'):'la línia '+c}.`:`${G[g].n} sense canvis.`} ${ST[s].n}: ${ST[s].k.toLowerCase()}.`;
+ $('rec').innerHTML=SK.map(k=>`<button class="chip" data-c="${ST[k].c}" aria-pressed="${k===s}">${k}</button>`).join('')}
+$('lines').onclick=e=>{const b=e.target.closest('[data-l]');if(b){const i=b.dataset.l;L=[...L].map((c,k)=>k==i?1-c:c).join('');lab();$('lines').querySelector(`[data-l="${i}"]`).focus()}};$('rec').onclick=e=>{const c=e.target.dataset.c;if(c){L=c;lab()}};
+const gr=a=>a.map(g=>`<div><span style="color:var(--blue)">${tri(G[g].l)}</span><b>${G[g].n} ${g}</b>${G[g].d}, ${G[g].p}<br>${G[g].f}</div>`).join('');$('ge').innerHTML=gr(EAST);$('gw').innerHTML=gr(WEST);
+$('dip').innerHTML=SK.map(k=>`<li><b>${ST[k].n}</b><span>${ST[k].o}</span></li>`).join('');
+$('yrs').innerHTML=Array.from({length:100},(_,i)=>1924+i).map(y=>`<li><b>${y}</b> home ${G[guaY(y,'m')].n} ${guaY(y,'m')}, dona ${G[guaY(y,'f')].n} ${guaY(y,'f')}</li>`).join('');
+function table(){const m=gua(me());$('t3').innerHTML=`<tr><th></th>${ORD.map(g=>`<th>${G[g].n}<br>${g}</th>`).join('')}</tr>`+SK.map(s=>`<tr><th>${s}</th>${ORD.map(g=>`<td class="${s}${g===m?' me':''}">${dirOf(g,s)}</td>`).join('')}</tr>`).join('')}
+// ---------- disc: arrossegar, tocar, brúixola
+{const sv=$('plate');let on=false,a0,h0,mv,dn;const an=e=>{const r=sv.getBoundingClientRect();return Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI};
+sv.addEventListener('pointerdown',e=>{if(!e.target.closest('#ring'))return;on=true;mv=0;a0=an(e);h0=S.h;dn=e.target.closest('[data-d]')?.dataset.d;e.preventDefault()});
+addEventListener('pointermove',e=>{if(!on)return;const d=mod(an(e)-a0+180)-180;if(Math.abs(d)>3)mv=1;if(mv)turn(h0-d)});
+addEventListener('pointerup',()=>{if(!on)return;on=false;if(!mv&&dn)turn(ang(dn),true);save()});addEventListener('pointercancel',()=>on=false)}
+$('head').oninput=e=>{turn(+e.target.value);save()};
+// El sensor només funciona si la pàgina s'obre fora de Claude (allotjada pel seu compte)
+if(self===top&&'DeviceOrientationEvent'in window&&matchMedia('(pointer:coarse)').matches){$('live').hidden=false;$('live').onclick=async()=>{let ok=false;const f=e=>{const h=e.webkitCompassHeading??(e.absolute&&e.alpha!=null?360-e.alpha:null);if(h==null)return;ok=true;turn(h+(screen.orientation?.angle||0))};
+ try{if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')throw 0;addEventListener('ondeviceorientationabsolute'in window?'deviceorientationabsolute':'deviceorientation',f);setTimeout(()=>{$('livep').textContent=ok?'Brúixola en marxa. Aguanta el telèfon pla i lluny de metalls i aparells.':'Aquest telèfon no dona la brúixola aquí. Gira l’anell a mà.';$('live').hidden=ok},1500)}catch{$('livep').textContent='No s’ha donat permís per a la brúixola. Gira l’anell a mà.'}}}
+// ---------- vistes
+const V=['bruixola','espai','persones','apren'];
+function route(){const h=location.hash.slice(1),v=V.includes(h)?h:V[0];for(const x of V)$('v-'+x).hidden=x!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',route);
+function all(){chips();compass();room();casa();compare();people();lab();table()}
+all();route();
+const FF=['fn','fd','fm','fy'],hot=window.claude?.hot;hot?.snapshot?.(()=>({S,A,B,L,f:$('dlg').open?{e:ed?.id||'',v:FF.map(i=>$(i).value),s:rad('sx')||'',o:$('lim').hidden?'':rad('yr')}:null}));
+hot?.ready?.(d=>{if(!d?.S)return;S=clean(d.S);A=d.A;B=d.B;L=d.L;all();if(d.f){open(S.p.find(p=>p.id===d.f.e));FF.forEach((i,k)=>$(i).value=d.f.v[k]);if(d.f.s)$('s'+d.f.s).checked=true;lim();if(d.f.o)$(d.f.o==='-1'?'y0':'y1').checked=true}});
+(async()=>{try{if(!window.claude?.use)return;const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;ref=db.doc('data/users/'+id+'/vuitcases');
+ ref.onSnapshot(s=>{if(s.metadata?.fromCache)return;const first=!ready;ready=true;where(1);if(s.exists){const r=clean(s.data());if(first&&dirty){const ids=new Set(S.p.map(p=>p.id));S.p=[...r.p.filter(p=>!ids.has(p.id)),...S.p];all()}else if(!dirty&&!busy&&JSON.stringify(r)!==JSON.stringify(S)){S=r;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}all()}}if(dirty)push()},()=>where(0))}catch{}})();
+}
+</script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
