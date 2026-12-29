@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ca"><head><meta charset="utf-8"><title>Vuit Cases</title>
-<meta name="claude:search" content="App de feng shui en català segons el sistema de les Vuit Cases (Bazhai). Calcula el trigrama personal, mostra les quatre direccions favorables i les quatre desfavorables en un disc luopan que gira, calcula el trigrama de la casa, divideix el plànol en vuit sectors, orienta el llit i l'escriptori i compara la compatibilitat entre persones. Aspecte de porcellana blanca i blau cobalt. També: ming gua, kua number calculator, eight mansions compass.">
+<meta name="claude:search" content="App de feng shui en català segons el sistema de les Vuit Cases (Bazhai). Calcula el trigrama personal, mostra les quatre direccions favorables i les quatre desfavorables en un disc luopan que gira, calcula el trigrama de la casa, divideix el plànol en vuit sectors i hi dona remeis amb les cinc fases, orienta el llit i l'escriptori i compara la compatibilitat entre persones. Aspecte de porcellana blanca i blau cobalt. També: ming gua, kua number calculator, eight mansions compass.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#1c3fa3">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
@@ -108,7 +108,7 @@ main>section[hidden]{display:none}
      <div class="rd" id="rd"></div>
      <p class="sm">Treu-te rellotge, joies i sivella, i separa't almenys un metre i mig de la casa i dels cotxes. En un pis, també s'ha de mesurar des de fora.</p></details>
     <div class="pair mt" id="hbt"><button class="b o" id="hren">Canvia el nom</button><button class="b o" id="hdel">Elimina</button></div></div></div></div></div>
- <div class="band"><div class="in"><div class="uses"><div><h2>Qui hi encaixa</h2><div id="hp" class="mt"></div></div>
+ <div class="band"><div class="in"><div class="uses"><div><h2>Qui hi encaixa</h2><div id="hp" class="mt"></div><p id="hpn"></p></div>
   <div><h2>Quin és el davant?</h2><p>El trigrama surt del darrere, on la casa «s'asseu». El davant sempre és just a l'altra banda, i la porta no sempre hi coincideix.</p>
    <div class="clue"><div><h3>Senyals del davant</h3><ul><li>L'adreça i el carrer amb més trànsit</li><li>Sovint, l'entrada principal</li><li>Les finestres grans</li><li>La sala i el menjador, les zones actives</li></ul></div><div><h3>Senyals del darrere</h3><ul><li>El pati o el jardí del darrere</li><li>El carreró posterior</li><li>Els dormitoris i la cuina, les zones tranquil·les</li></ul></div></div>
    <p class="mut sm">En pisos i oficines, la manera com estan posats els mobles també en dona pistes.</p></div></div></div></div>
@@ -121,6 +121,18 @@ main>section[hidden]{display:none}
    <div class="pair"><button class="b o" id="pun" disabled>Desfés</button><button class="b o" id="pct" hidden>Centre automàtic</button></div><p class="mut sm" id="cn"></p></div>
    <div><h3 id="rvt"></h3><ul id="rev" style="margin-top:14px"></ul><p class="mut sm">Les línies no són fronteres: el llibre diu que qui separa de debò són les parets i que els camps es barregen. Si hi ha més d'una planta, fes un plànol per a cadascuna.</p></div></div>
   <details class="mt"><summary>I si la casa no és quadrada?</summary><p><b>Hi falta un tros:</b> no porta mala sort. El centre es busca com si la casa fos sencera.</p><p><b>Té un afegit petit</b>, d'un quart del cos principal o menys: compta com a part del sector on cau i el centre no es mou.</p><p><b>Té forma de L:</b> el centre és a la línia que uneix els centres de les dues ales, més a prop de la gran.</p><p><b>És més ampla del darrere:</b> el centre queda entre un terç i la meitat de l'alçada, comptant des del darrere.</p><p>L'app aplica les tres primeres regles sola. Per a la resta, arrossega el punt vermell.</p></details></div></div>
+<style>
+.ph{display:inline-block;border-radius:8px;padding:3px 11px;font-weight:700;white-space:nowrap}.pAigua{background:#14305e;color:#fff}.pFoc{background:#c5301f;color:#fff}.pFusta{background:#2b7547;color:#fff}.pTerra{background:#dba845;color:#2a1c02}.pMetall{background:#e4e8ee;color:#1f2937;box-shadow:inset 0 0 0 1px #aab2c0}
+#rem{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:20px}
+.rc{background:var(--bg);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}.rc .t{display:flex;align-items:center;gap:12px}.rc .t b{font:400 25px/1 "Young Serif",serif}.rc .t small{display:block;font-size:14px;color:var(--mut);margin-top:4px}
+.rel{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;font-size:13px}.rel>span:nth-child(2){color:var(--mut);font-weight:600}.rel .ph{display:block;font-size:15px;margin-top:2px}
+.rc h3{margin:2px 0}.rc p{margin:0;font-size:15px}.rc .ft{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px}.rc label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}.rc input{width:22px;min-height:22px;height:22px;padding:0;accent-color:#1c3fa3}
+.hint{font-size:13.5px!important;color:var(--mut)}
+</style>
+ <div class="band" style="background:var(--soft)"><div class="in"><h2>Els remeis, sector per sector</h2>
+  <p>Cada direcció té un <b>palau</b>, que és fix, i una <b>estrella</b>, que depèn de la casa. El llibre ho compara amb un plat i el menjar: el que et cau bé o malament és el menjar. Per això es reforcen les estrelles bones i es debiliten les dolentes.</p>
+  <p id="rms"></p><div id="rem"></div>
+  <p class="mut sm mt">L'objecte real fa més efecte que el color: val més aigua que pintar de blau. Però si pots combinar-los, millor. No deixis mai una espelma encesa sense vigilar.</p></div></div>
 </section>
 
 <style>
@@ -140,7 +152,7 @@ main>section[hidden]{display:none}
     <label for="north">La paret de dalt del plànol mira cap a: <b id="nlab"></b></label><input type="range" id="north" min="0" max="359" step="1"></div>
    <div><div id="fur"></div>
     <div class="pair"><button class="b white" id="best">Troba la millor posició</button><button class="b o" id="undo" disabled>Desfés</button></div>
-    <p class="sm">Busca la millor orientació paral·lela a les parets. Abans de moure mobles, tingues en compte també portes i finestres: el llibre hi insisteix, però ho explica en un altre capítol.</p></div>
+    <p class="sm">Busca la millor orientació paral·lela a les parets. Abans de moure mobles, tingues en compte també portes i finestres: el llibre hi insisteix, però ho explica en un altre capítol. Si el llit queda entre una porta i una finestra, tanca'n almenys una quan dormis, per evitar el corrent.</p><p class="sm">Si el dormitori és en una zona dolenta i no el pots canviar, orienta bé almenys el llit i l'escriptori.</p></div>
   </div></div></div>
  <div class="band"><div class="in"><h2>Zones ràpides, segons tu</h2><p>Sense dibuixar cap plànol: situa't al centre de casa i digues què hi ha a cada direcció. <span id="zex">Ara hi ha un exemple: canvia'l pel teu cas.</span></p>
   <div class="two mt" style="align-items:start"><div id="casa"></div><div><ul id="adv"></ul></div></div>
@@ -179,16 +191,21 @@ main>section[hidden]{display:none}
  <div class="band"><div class="in">
   <h2>Dues famílies de quatre</h2><p>Si ets d'un grup, les seves quatre direccions t'afavoreixen i les de l'altre no. La gent del mateix grup acostuma a avenir-se més.</p>
   <h3 class="mt">Grup de l'Est</h3><div class="gr" id="ge"></div><h3 class="mt">Grup de l'Oest</h3><div class="gr" id="gw"></div>
+  <h2 style="margin-top:44px">Les cinc fases</h2><p>Toca una fase i mira què la reforça, què la debilita i què la domina. D'aquí surten tots els remeis.</p>
+  <div class="two" id="five" style="gap:20px"><svg id="fp" viewBox="-170 -165 340 330" role="group" aria-label="Cicle de les cinc fases" style="width:100%;max-width:400px;display:block;margin:auto"></svg><div id="fi" aria-live="polite"></div></div>
   <h2 style="margin-top:44px">La taula sencera</h2><p>Busca la columna del teu número. El requadre vermell marca la persona triada.</p><div class="scroll"><table id="t3"></table></div>
   <div style="margin-top:36px">
   <details><summary>Quin any compta si vaig néixer al gener o al febrer?</summary><p>El feng shui fa servir el calendari solar xinès, que comença el 3, 4 o 5 de febrer, a mig camí entre el solstici d'hivern i l'equinocci de primavera. Si vas néixer entre l'1 de gener i el 2 de febrer, compta l'any anterior.</p><p>Per als dies 3, 4 i 5 el llibre remet a una taula que no és al PDF. L'app calcula el moment astronòmic de l'inici de l'any i et deixa canviar-lo a mà.</p></details>
   <details><summary>El color del meu trigrama em porta sort?</summary><p>No necessàriament. Segons el llibre, ser Zhen no vol dir que el verd sigui el teu color. Els colors propis surten d'un altre càlcul, els Quatre Pilars.</p></details>
   <details><summary>D'on ve aquest mètode?</summary><p>La llegenda l'atribueix a Yi Xing (673–727), monjo budista chan, astrònom i conseller de la cort Tang. L'emperador Xuan Zong li hauria demanat un mètode fals per despistar els estrangers, i ell en va fer un de senzill però fonamentat.</p><p>El seu text no s'ha conservat. El sistema es coneix pel <i>Yangzhai Shishu</i>, de l'època Ming, i pel <i>Bazhai Mingjing</i>, atribuït al taoista Ruo Guan, de l'època Qing. En xinès es diu Bazhai, i també el trobaràs com a Yigua o Vuit Mansions.</p></details>
   <details><summary>Les estrelles i l'Óssa Major</summary><ul class="dip" id="dip"></ul></details>
+  <details><summary>Les sis regles dels remeis</summary><ol id="rls"></ol><p id="rlx"></p></details>
+  <details><summary>Els vuit palaus</summary><ul class="dip" id="pal8"></ul></details>
+  <details><summary>I la fase del meu trigrama, compta?</summary><p>No. En aquest mètode, la fase del teu trigrama personal no es fa servir per triar remeis. El que compta és el palau i l'estrella de cada sector de la casa.</p></details>
   <details><summary>Taula de persones i cases</summary><p>Cada fila és una persona i cada columna, una casa.</p><div class="scroll"><table id="t4"></table></div></details>
   <details><summary>Taula d'anys del llibre, 1924–2023</summary><ul class="yrs" id="yrs"></ul></details>
   <details id="cont"><summary>Continuació de la taula, 2024–2100</summary><p>El llibre s'atura el 2023. L'ordre es repeteix cada nou anys, i aquí segueix igual. Els nascuts abans de l'any nou solar, a principis de febrer, compten l'any anterior.</p><ul class="yrs" id="yrs2"></ul></details>
-  <details><summary>Què surt del PDF i què no</summary><p>Els càlculs, les taules i els consells surten dels capítols 10 i 11, «The Eight Houses», pàgines 114–125 i 130–140, explicats amb paraules pròpies. He afegit els caràcters xinesos, el càlcul de l'inici de l'any solar i els anys a partir del 2024.</p><p>El llibre es contradiu en dos punts, i en tots dos l'app segueix la regla:</p><ul><li>H1 és una relació «poc satisfactòria» a la regla, però «dolenta» a l'exemple de Zhen i Kun.</li><li>Un exemple diu que una façana a 330° és una casa Li, que mira al nord. Segons la seva pròpia taula, 330° és nord-oest i la casa és Xun.</li></ul><p>Encara no hi són les pàgines 126–129 ni els remeis amb les cinc fases, que són al capítol 12.</p></details></div>
+  <details><summary>Què surt del PDF i què no</summary><p>Els càlculs, les taules i els consells surten dels capítols 10, 11 i 12, «The Eight Houses», pàgines 114–125, 130–140 i 142–150, explicats amb paraules pròpies. He afegit els caràcters xinesos, el càlcul de l'inici de l'any solar i els anys a partir del 2024.</p><p>El llibre es contradiu en dos punts, i en tots dos l'app segueix la regla:</p><ul><li>H1 és una relació «poc satisfactòria» a la regla, però «dolenta» a l'exemple de Zhen i Kun.</li><li>Un exemple diu que una façana a 330° és una casa Li, que mira al nord. Segons la seva pròpia taula, 330° és nord-oest i la casa és Xun.</li></ul><p>Les sis regles deixen un cas sense resoldre: quan el palau alimenta l'estrella. L'app hi aplica la mateixa lògica i sempre ho marca com a deducció pròpia.</p><p>No he vist les pàgines 126–129 i 141. Les estrelles voladores, que tenen en compte el temps, són a la part 5.</p></details></div>
   <p class="mut sm">El feng shui és una tradició cultural sense base científica. No substitueix cap consell mèdic, legal o econòmic.</p>
  </div></div>
 </section>
@@ -250,7 +267,7 @@ const def=()=>({p:[],c:[],ch:'',me:'',h:0,n:0,bed:{x:76,y:66,r:0},desk:{x:236,y:
 const num=(v,a,b,d)=>Number.isFinite(v)?Math.min(b,Math.max(a,v)):d;
 function clean(o){const b=def();if(!o||typeof o!=='object')return b;const q=(k)=>({x:num(o[k]?.x,0,320,b[k].x),y:num(o[k]?.y,0,320,b[k].y),r:num(o[k]?.r,0,359,b[k].r)});
  const p=(Array.isArray(o.p)?o.p:[]).filter(e=>e&&e.id&&e.y>=1900&&e.y<=2100&&e.m>=1&&e.m<=12&&e.d>=1&&e.d<=31&&/^[mf]$/.test(e.s)).map(e=>({id:String(e.id),n:String(e.n||'').slice(0,24),d:+e.d,m:+e.m,y:+e.y,s:e.s,o:e.o===0||e.o===-1?e.o:null}));
- const c=(Array.isArray(o.c)?o.c:[]).filter(e=>e&&e.id).map(e=>({id:String(e.id),n:String(e.n||'Casa').slice(0,24),f:num(e.f,0,359,0),r:[0,1,2].map(i=>Number.isFinite(e.r?.[i])?mod(e.r[i]):null),k:Array.isArray(e.k)&&e.k.length===2&&e.k.every(Number.isFinite)?e.k.map(v=>num(v,0,16,8)):null,m:(Array.isArray(e.m)?e.m:[]).filter(m=>m&&RT2[m.t]!==undefined&&[m.x,m.y,m.w,m.h].every(Number.isFinite)).slice(0,60).map(m=>({t:m.t,x:num(m.x,0,15,0),y:num(m.y,0,15,0),w:num(m.w,1,16,3),h:num(m.h,1,16,3)}))}));
+ const c=(Array.isArray(o.c)?o.c:[]).filter(e=>e&&e.id).map(e=>({id:String(e.id),n:String(e.n||'Casa').slice(0,24),f:num(e.f,0,359,0),r:[0,1,2].map(i=>Number.isFinite(e.r?.[i])?mod(e.r[i]):null),k:Array.isArray(e.k)&&e.k.length===2&&e.k.every(Number.isFinite)?e.k.map(v=>num(v,0,16,8)):null,d:(Array.isArray(e.d)?e.d:[]).filter(v=>/^[NSEO]{1,2}:(Aigua|Foc|Fusta|Terra|Metall)$/.test(v)).slice(0,60),m:(Array.isArray(e.m)?e.m:[]).filter(m=>m&&RT2[m.t]!==undefined&&[m.x,m.y,m.w,m.h].every(Number.isFinite)).slice(0,60).map(m=>({t:m.t,x:num(m.x,0,15,0),y:num(m.y,0,15,0),w:num(m.w,1,16,3),h:num(m.h,1,16,3)}))}));
  const z={};if(o.z&&typeof o.z==='object')for(const d of DIR)if(ROOMS.includes(o.z[d]))z[d]=o.z[d];return{p,c,ch:String(o.ch||''),me:String(o.me||''),h:num(o.h,0,359,0),n:num(o.n,0,359,0),bed:q('bed'),desk:q('desk'),z:o.z?z:b.z}}
 // tipus d'habitació: 1 s'hi passen hores (vol F), 0 s'hi passa poc (pot anar a H), -1 no es valora
 const RT2={Entrada:1,Dormitori:1,Sala:1,Menjador:1,Cuina:1,Despatx:1,'Sala de pràctica':1,Bany:0,Safareig:0,Convidats:0,Soterrani:0,Traster:0,'Passadís':-1};
@@ -319,8 +336,29 @@ function advice(){$('zex').hidden=JSON.stringify(S.z)!==JSON.stringify(def().z);
 $('casa').onchange=e=>{const d=e.target.dataset.z;if(e.target.value)S.z[d]=e.target.value;else delete S.z[d];advice();save()};
 // ---------- casa: trigrama
 const R=(t,x,y,w,h)=>({t,x,y,w,h});
-const EXH={id:'ex',n:'Exemple',f:270,r:[null,null,null],k:null,m:[R('Sala',2.5,2,4.5,5),R('Entrada',7,2,2.5,2),R('Menjador',9.5,2,4,4),R('Cuina',9.5,6,4,4),R('Bany',4,7,3,3),R('Passadís',7,4,2.5,6),R('Dormitori',2.5,10,5,4),R('Dormitori',9,10,4.5,4),R('Traster',7.5,10,1.5,4)]};
+const EXH={id:'ex',n:'Exemple',f:270,r:[null,null,null],k:null,d:[],m:[R('Sala',2.5,2,4.5,5),R('Entrada',7,2,2.5,2),R('Menjador',9.5,2,4,4),R('Cuina',9.5,6,4,4),R('Bany',4,7,3,3),R('Passadís',7,4,2.5,6),R('Dormitori',2.5,10,5,4),R('Dormitori',9,10,4.5,4),R('Traster',7.5,10,1.5,4)]};
 const hm=()=>S.c.find(c=>c.id===S.ch)||S.c[0]||EXH,face=h=>dAt(h.f),sit=h=>dAt(ang(face(h))+180),hg=h=>byD[sit(h)],hsave=()=>{if(hm()!==EXH)save()};
+const ppl=h=>S.p.length?S.p.map(p=>[p.n,gua(p)]):h===EXH?[['Peter',4],['Mary',3],['Jacob',6]]:[];
+// fases: què la reforça, què la domina, què la debilita
+const ENH={Foc:'Fusta',Terra:'Foc',Metall:'Terra',Aigua:'Metall',Fusta:'Aigua'},CON={Foc:'Aigua',Terra:'Fusta',Metall:'Foc',Aigua:'Terra',Fusta:'Metall'},WEA={Foc:'Terra',Terra:'Metall',Metall:'Aigua',Aigua:'Fusta',Fusta:'Foc'};
+const OBJ={Aigua:'Una font de taula o un aquari. Colors: blau i negre.',Foc:'La llar de foc o espelmes. Colors: vermell, porpra i rosa.',Fusta:'Plantes. Color: verd.',Terra:'Ceràmica, argila o pedra: gerros, estàtues, peus de taula.',Metall:'Marcs, estàtues o peus de taula de metall, o un rellotge que toqui les hores.'},NOB={Aigua:"fonts i aquaris",Foc:'espelmes, llar de foc i tons vermells',Fusta:'plantes',Terra:'ceràmica i pedra',Metall:'objectes de metall'};
+const PAL={S:'Foc',SO:'Terra',O:'Llac',NO:'Cel',N:'Aigua',NE:'Muntanya',E:'Tro',SE:'Vent'};
+const RUL=['Estrella bona que alimenta el palau: es cansa. Afegeix la fase que reforça l’estrella.','Estrella bona de la mateixa fase que el palau: afegeix la fase que les reforça.','Estrella bona que domina el palau: no hi facis res.','Estrella bona dominada pel palau: afegeix la fase que fa de pont i reforça l’estrella.','Estrella dolenta que alimenta el palau, el domina o és de la mateixa fase: afegeix la fase que debilita l’estrella.','Estrella dolenta dominada pel palau: no hi facis res i, si pots, evita la zona.'];
+function remedy(s,d){const a=ST[s].p,b=G[byD[d]].p,g=s[0]==='F',rel=a===b?'same':ENH[b]===a?'feeds':CON[b]===a?'rules':CON[a]===b?'ruled':'fed';
+ const n=g?{feeds:1,same:2,rules:3,ruled:4,fed:0}[rel]:{feeds:5,same:5,rules:5,ruled:6,fed:0}[rel],add=n===3||n===6||(n===0&&g)?null:g?ENH[a]:WEA[a];
+ return{n,rel,star:a,pal:b,add,no:add?(g?WEA[a]:ENH[a]):null,g}}
+function remedies(){const h=hm(),g=hg(h),f=ang(face(h)),c=h.k?{x:h.k[0],y:h.k[1]}:centre(h.m),in_={};for(const q of h.m){const d=domin(q,c,f)[0][0];(in_[d]=in_[d]||[]).push(q.t)}
+ const RL={same:'mateixa fase',feeds:'alimenta →',rules:'domina →',ruled:'← la domina',fed:"← l'alimenta"},pp=ppl(h);let todo=0,done=0;
+ $('rem').innerHTML=DIR.map((_,i)=>dAt(f+i*45)).map(d=>{const s=star(g,d),m=remedy(s,d),ro=in_[d]||[],k=d+':'+m.add,on=h.d.includes(k),bath=m.add==='Aigua'&&ro.includes('Bany'),only=ro.length&&ro.every(x=>x==='Traster');if(m.add&&!bath&&!only){todo++;done+=on}
+  return`<article class="rc"><div class="t"><span class="code ${s}">${s}</span><div><b>${d}</b><small>${ro.length?esc([...new Set(ro)].join(', ')):'Cap espai dibuixat'}</small></div></div>
+  <div class="rel"><span>Estrella ${ST[s].n}<span class="ph p${m.star}">${m.star}</span></span><span>${RL[m.rel]}</span><span>Palau ${PAL[d]}<span class="ph p${m.pal}">${m.pal}</span></span></div>
+  ${m.add?`<h3>${bath?'Ja hi ha prou':'Afegeix-hi'} <span class="ph p${m.add}">${m.add}</span></h3><p>${bath?'El bany ja n’aporta: segons el llibre, aquesta zona es resol sola.':OBJ[m.add]}</p><p><b>Evita-hi</b> ${NOB[m.no]}: ${m.g?'debiliten una estrella bona':'reforcen una estrella dolenta'}.</p>${only?'<p>En un traster no cal posar-hi remei.</p>':''}`:`<h3>No hi facis res</h3><p>${m.n===3?'L’estrella bona ja domina.':m.n===6?'El palau ja frena l’estrella dolenta. Si pots, passa-hi poca estona.':'El palau ja alimenta l’estrella bona.'}</p>`}
+  <p class="hint">${m.n?'Regla '+m.n+' del llibre.':'El llibre no dona cap regla per a aquest cas: és una deducció de l’app.'}</p>
+  ${pp.length?`<p class="hint">Per a cadascú: ${pp.map(([n,q])=>esc(n)+' '+star(q,d)).join(', ')}</p>`:''}
+  ${m.add&&!bath&&!only?`<div class="ft"><label><input type="checkbox" id="rk-${d}" data-k="${k}"${on?' checked':''}>Ja l'hi he posat</label></div>`:''}</article>`}).join('');
+ $('rms').innerHTML=`<b id="rmc"></b>`;$('rmc').textContent=todo?`Remeis posats: ${done} de ${todo}.`:''}
+$('rem').onchange=e=>{const k=e.target.dataset.k,h=hm();if(!k)return;h.d=e.target.checked?[...h.d.filter(x=>x!==k),k]:h.d.filter(x=>x!==k);const b=[...$('rem').querySelectorAll('input')];$('rmc').textContent=`Remeis posats: ${b.filter(x=>x.checked).length} de ${b.length}.`;hsave()};
+function domin(q,c,f){const n={};for(let i=0;i<8;i++)for(let j=0;j<8;j++){const d=dAt(Math.atan2(q.x+q.w*(i+.5)/8-c.x,-(q.y+q.h*(j+.5)/8-c.y))*180/Math.PI+f);n[d]=(n[d]||0)+1}return Object.entries(n).sort((a,b)=>b[1]-a[1])}
 function house(){const h=hm(),f=face(h),s=sit(h),g=hg(h),T=G[g],E=EAST.includes(g);$('hex').hidden=h!==EXH;$('hbt').hidden=h===EXH;
  $('hs').innerHTML=S.c.map(c=>`<button class="chip" data-h="${esc(c.id)}" aria-pressed="${c===h}">${esc(c.n)}</button>`).join('')+'<button class="chip" data-hadd>+ Casa</button>';
  let o='<circle cx="6" cy="9" r="178" fill="#0a1a55" opacity=".45"/><circle r="178" fill="#fff"/><circle r="172" fill="none" stroke="#143089" stroke-width="2.500"/>';
@@ -333,9 +371,10 @@ function house(){const h=hm(),f=face(h),s=sit(h),g=hg(h),T=G[g],E=EAST.includes(
  const v=h.r.filter(x=>x!=null),sp=v.length>1?Math.max(...v.flatMap(a=>v.map(b=>Math.abs(mod(a-b+180)-180)))):0,off=Math.abs(mod(h.f-ang(f)+180)-180);
  $('hwn').textContent=sp>10?`Les lectures difereixen ${Math.round(sp)}°. Repeteix-les lluny de metalls i cotxes.`:off>=19?`Ets a prop del límit entre dues direccions. Mesura-ho amb cura: uns quants graus canvien el trigrama.`:'';
  for(let i=0;i<3;i++){const e=$('rd'+i);if(e!==document.activeElement)e.value=h.r[i]??''}
- const pp=S.p.length?S.p.map(p=>[p.n,gua(p)]):h===EXH?[['Propietari',4],['Dona',3],['Fill',6]]:[[ 'Exemple del llibre',gua(EX)]];
+ const pp=ppl(h);
  const HT={F1:'Casa activa i pròspera. Va bé en etapa de feina i projectes, menys si busques repòs.',F2:'Compatible. Afavoreix longevitat i relacions.',F3:'Compatible. Afavoreix salut i harmonia.',F4:'La més tranquil·la: pau i estabilitat. Bona per a una etapa de repòs.'};
- $('hp').innerHTML=pp.map(([n,q])=>{const k=star(q,s);return`<div class="who"><span class="code ${k}">${k}</span><div><b>${esc(n)}, ${G[q].n}</b><br>${HT[k]||`No compatible: grups oposats. Segons el llibre, s'aprofita cap al 75% del qi favorable de la casa.`}</div></div>`}).join('');
+ const op=pp.filter(([,q])=>EAST.includes(q)!==E);$('hpn').textContent=op.length&&op.length<pp.length?`Hi ha persones de grups diferents. Si una parella ho és, el llibre recomana afavorir qui no encaixa amb la casa: aquí, ${op.map(x=>x[0]).join(', ')}.`:'';
+ $('hp').innerHTML=pp.map(([n,q])=>{const k=star(q,s);return`<div class="who"><span class="code ${k}">${k}</span><div><b>${esc(n)}, ${G[q].n}</b><br>${HT[k]||`No compatible: grups oposats. Segons el llibre, s'aprofita cap al 75% del qi favorable de la casa.`}</div></div>`}).join('')||'<p>Afegeix-te a dalt, amb «+ Persona», per veure si encaixes amb aquesta casa.</p>';
  const p=me(),q=gua(p);$('fnt').textContent=p===EX?'Si un home del 1954 busca casa':`Si ${p.n} busca casa`;
  $('fnd').innerHTML=WR.map(k=>{const d=dirOf(q,k);return`<li class="${k}">${k}, ${ST[k].k.toLowerCase()}<b>Casa ${G[byD[d]].n}</b>Darrere ${AL(d)}, façana ${AL(dAt(ang(d)+180))}</li>`}).join('');
  $('fnn').textContent='No sempre convé la F1: tria segons el moment de vida. F1 empeny a fer coses i F4 convida a descansar.';plan()}
@@ -348,7 +387,7 @@ $('hf').oninput=e=>{const h=hm();h.f=+e.target.value;h.r=[null,null,null];house(
 let hed=null;function hopen(h){hed=h||null;$('hdt').textContent=h?'Canvia el nom':'Afegeix una casa';$('hn').value=h?.n||'';$('herr').textContent='';$('hdlg').showModal()}
 $('hs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('hadd'in b.dataset)return hopen();S.ch=b.dataset.h;sel=-1;ph=[];house();save()};
 $('hren').onclick=()=>hopen(hm());$('hcan').onclick=()=>$('hdlg').close();
-$('hform').onsubmit=e=>{e.preventDefault();const n=$('hn').value.trim();if(!n)return $('herr').textContent='Escriu un nom.';if(hed){const c=S.c.find(c=>c.id===hed.id);if(c)c.n=n}else{const c={id:'c'+Date.now().toString(36),n,f:180,r:[null,null,null],k:null,m:[]};S.c.push(c);S.ch=c.id;sel=-1;ph=[]}$('hdlg').close();save();house()};
+$('hform').onsubmit=e=>{e.preventDefault();const n=$('hn').value.trim();if(!n)return $('herr').textContent='Escriu un nom.';if(hed){const c=S.c.find(c=>c.id===hed.id);if(c)c.n=n}else{const c={id:'c'+Date.now().toString(36),n,f:180,r:[null,null,null],k:null,d:[],m:[]};S.c.push(c);S.ch=c.id;sel=-1;ph=[]}$('hdlg').close();save();house()};
 $('hdel').onclick=()=>{const h=hm(),i=S.c.indexOf(h);if(i<0)return;S.c.splice(i,1);sel=-1;ph=[];save();house();toast(h.n+' eliminada',()=>{S.c.splice(i,0,h);S.ch=h.id})};
 // ---------- casa: plànol. 1 unitat = 1 m, 20 px
 let sel=-1,ph=[],pmode='h';const N=32;
@@ -371,11 +410,12 @@ function plan(){const h=hm(),m=h.m,g=pmode==='h'?hg(h):gua(me()),f=ang(face(h)),
  else o+='<text x="160" y="150" text-anchor="middle" font-size="16" font-weight="600" fill="currentColor">Encara és buit.</text><text x="160" y="174" text-anchor="middle" font-size="14" fill="currentColor">Afegeix-hi la primera habitació a sota.</text>';
  if(m.length)o+=`<g class="ct"><circle cx="${X}" cy="${Y}" r="20" fill="#0000"/><circle cx="${X}" cy="${Y}" r="6.500" fill="#d8352a" stroke="#fff" stroke-width="2.500"/></g>`;
  if(sel>=0){const q=m[sel];o+=`<g class="hd"><circle cx="${(q.x+q.w)*20}" cy="${(q.y+q.h)*20}" r="20" fill="#0000"/><circle cx="${(q.x+q.w)*20}" cy="${(q.y+q.h)*20}" r="8.500" fill="#fff" stroke="#d8352a" stroke-width="4"/></g>`}
- $('plan').innerHTML=o;$('edit').hidden=sel<0;if(sel>=0)$('rt').value=m[sel].t;$('pun').disabled=!ph.length;$('pct').hidden=!h.k;$('cn').textContent=m.length?`Centre: ${h.k?"l'has posat a mà":au.k}.`:'';review(h,m,g,f,c)}
-function review(h,m,g,f,c){let ok=0,tot=0;const L=m.map(q=>{const n={};for(let i=0;i<8;i++)for(let j=0;j<8;j++){const d=dAt(Math.atan2(q.x+q.w*(i+.5)/8-c.x,-(q.y+q.h*(j+.5)/8-c.y))*180/Math.PI+f);n[d]=(n[d]||0)+1}const e=Object.entries(n).sort((a,b)=>b[1]-a[1]),d=e[0][0],s=star(g,d),v=RT2[q.t],good=v===1?s[0]==='F':v===0?s[0]==='H':null;if(v>=0){tot++;ok+=good}
+ $('plan').innerHTML=o;$('edit').hidden=sel<0;if(sel>=0)$('rt').value=m[sel].t;$('pun').disabled=!ph.length;$('pct').hidden=!h.k;$('cn').textContent=m.length?`Centre: ${h.k?"l'has posat a mà":au.k}.`:'';review(h,m,g,f,c);remedies()}
+function review(h,m,g,f,c){let ok=0,tot=0;const L=m.map(q=>{const e=domin(q,c,f),d=e[0][0],s=star(g,d),v=RT2[q.t],good=v===1?s[0]==='F':v===0?s[0]==='H':null;if(v>=0){tot++;ok+=good}
   const sec=e[1]&&e[1][1]>=16?` També agafa part ${AL(e[1][0]).replace(/^a l'/,"de l'").replace(/^al /,'del ')} (${star(g,e[1][0])}).`:'';return{q,d,s,v,good,sec}}).filter(x=>x.v>=0).sort((a,b)=>a.good-b.good||SK.indexOf(b.s)-SK.indexOf(a.s));
  $('rvt').textContent=tot?`${ok} de ${tot} espais ben situats`:'Aquí sortirà la lectura de cada espai';
- $('rev').innerHTML=L.map(({q,d,s,v,good,sec})=>`<li><span class="code ${s}">${s}</span><span><b>${q.t}, ${AL(d)}</b><br>${v===1?(good?'Ben situat. ':q.t==='Entrada'?'No és una bona zona per entrar-hi cada dia. ':s==='H4'?'És la zona més desfavorable i aquí s’hi passen hores. ':'S’hi passen hores en una zona desfavorable. ')+ST[s].k+'.':good?'Bon lloc: s’hi passa poca estona.':`Zona bona poc aprofitada: ${ST[s].k.toLowerCase()}.`}${sec}</span></li>`).join('')}
+ $('rev').innerHTML=L.map(({q,d,s,v,good,sec})=>`<li><span class="code ${s}">${s}</span><span><b>${q.t}, ${AL(d)}</b><br>${v===1?(good?'Ben situat. ':q.t==='Entrada'?'No és una bona zona per entrar-hi cada dia. ':s==='H4'?'És la zona més desfavorable i aquí s’hi passen hores. ':'S’hi passen hores en una zona desfavorable. ')+ST[s].k+'.':good?'Bon lloc: s’hi passa poca estona.':`Zona bona poc aprofitada: ${ST[s].k.toLowerCase()}.`}${sec}${pmode==='h'&&q.t!=='Traster'?(x=>x?`<br>Remei: <span class="ph p${x}" style="font-size:14px">${x}</span>`:'<br>Remei: no cal.')(remedy(s,d).add):''}</span></li>`).join('');
+ const en=L.filter(x=>x.q.t==='Entrada');if(en.length>1){const pp=ppl(h);if(pp.length)$('rev').insertAdjacentHTML('afterbegin',`<li><span></span><span><b>Quina entrada va millor a cadascú</b><br>${pp.map(([n,k])=>{const b=en.map(x=>[x.d,star(k,x.d)]).sort((a,b)=>SK.indexOf(a[1])-SK.indexOf(b[1]))[0];return`${esc(n)}: ${DN[b[0]]} (${b[1]})`}).join('. ')}.</span></li>`)}}
 const pkeep=()=>{const h=hm();ph.push(JSON.stringify([h.m,h.k]));ph=ph.slice(-40)};
 $('pun').onclick=()=>{const h=hm(),v=ph.pop();if(v)[h.m,h.k]=JSON.parse(v);sel=-1;plan();hsave()};$('pct').onclick=()=>{pkeep();hm().k=null;plan();hsave()};
 $('pm').onclick=e=>{const b=e.target.closest('[data-m]');if(b){pmode=b.dataset.m;plan()}};
@@ -428,6 +468,14 @@ const gr=a=>a.map(g=>`<div><span style="color:var(--blue)">${tri(G[g].l)}</span>
 $('dip').innerHTML=SK.map(k=>`<li><b>${ST[k].n}</b><span>${ST[k].o}</span></li>`).join('');
 const yl=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i).map(y=>{const c=s=>{const g=guaY(y,s);return`<span>${G[g].n} ${g}<small>${G[g].p}</small></span>`};return`<li><b>${y}</b>${c('m')}${c('f')}</li>`}).join(''),yh='<li class="h"><b>Any</b><span>Home</span><span>Dona</span></li>';
 $('yrs').innerHTML=yh+yl(1924,2023);$('yrs2').innerHTML=yh+yl(2024,2100);
+const PH5=['Foc','Terra','Metall','Aigua','Fusta'],PC={Aigua:['#14305e','#fff'],Foc:['#c5301f','#fff'],Fusta:['#2b7547','#fff'],Terra:['#dba845','#2a1c02'],Metall:['#e4e8ee','#1f2937']};let P5='Fusta';
+function five(){const at=x=>pt(118,PH5.indexOf(x)*72).map(Number),ln=(a,b,c,w,da)=>{const[x,y]=at(a),[u,v]=at(b),L=Math.hypot(u-x,v-y),k=40/L,q=(43)/L,X=x+(u-x)*k,Y=y+(v-y)*k,U=u-(u-x)*q,V=v-(v-y)*q,n=Math.atan2(V-Y,U-X)*180/Math.PI;return`<g stroke="${c}" fill="none" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="M${X} ${Y}L${U} ${V}"${da?' stroke-dasharray="2 7"':''}/><path d="M-9-6 0 0-9 6" transform="translate(${U} ${V}) rotate(${n})"/></g>`};
+ let o='';for(const x of PH5)o+=ln(CON[x],x,CON[x]===P5||x===P5?'var(--seal)':'var(--line)',x===P5||CON[x]===P5?3:2,1);for(const x of PH5)o+=ln(ENH[x],x,ENH[x]===P5||x===P5?'var(--blue)':'var(--line)',x===P5||ENH[x]===P5?4.5:3);
+ for(const x of PH5){const[a,b]=at(x);o+=`<g data-f="${x}" tabindex="0" role="button" aria-pressed="${x===P5}" aria-label="${x}" style="cursor:pointer"><circle cx="${a}" cy="${b}" r="${x===P5?38:33}" fill="${PC[x][0]}" stroke="${x===P5?'var(--ink)':'#aab2c0'}" stroke-width="${x===P5?4:1}"/><text x="${a}" y="${b+5.5}" text-anchor="middle" font-size="16" font-weight="700" fill="${PC[x][1]}">${x}</text></g>`}
+ $('fp').innerHTML=o;const q=x=>`<span class="ph p${x}">${x}</span>`;$('fi').innerHTML=`<h3>${P5}</h3><p>${OBJ[P5]}</p><ul class="dip"><li><b>La reforça</b><span>${q(ENH[P5])}</span></li><li><b>L'acompanya</b><span>${q(P5)}</span></li><li><b>La domina</b><span>${q(CON[P5])}</span></li><li><b>La debilita</b><span>${q(WEA[P5])}</span></li></ul><p class="mut sm">Línia blava: qui alimenta qui. Línia vermella de punts: qui domina qui.</p>`}
+const f5=e=>{const x=e.target.closest('[data-f]')?.dataset.f;if(!x||(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();P5=x;five();$('fp').querySelector(`[data-f=${x}]`).focus({preventScroll:true})};$('fp').addEventListener('click',f5);$('fp').addEventListener('keydown',f5);five();
+$('rls').innerHTML=RUL.map(x=>`<li>${x}</li>`).join('');$('rlx').textContent='Cas no previst al llibre: quan el palau alimenta l’estrella. L’app no hi fa res si l’estrella és bona i la debilita si és dolenta.';
+$('pal8').innerHTML=DIR.map(d=>`<li><b>${d}</b><span>Palau ${PAL[d]}, fase ${G[byD[d]].p}</span></li>`).join('');
 function table(){const m=gua(me());$('t4').innerHTML=`<tr><th></th>${ORD.map(g=>`<th>${G[g].n}</th>`).join('')}</tr>`+ORD.map(q=>`<tr><th>${G[q].n}</th>${ORD.map(g=>{const s=star(q,G[g].d);return`<td class="${s}">${s}</td>`}).join('')}</tr>`).join('');$('t3').innerHTML=`<tr><th></th>${ORD.map(g=>`<th>${G[g].n}<br>${g}</th>`).join('')}</tr>`+SK.map(s=>`<tr><th>${s}</th>${ORD.map(g=>`<td class="${s}${g===m?' me':''}">${dirOf(g,s)}</td>`).join('')}</tr>`).join('')}
 // ---------- disc: arrossegar, tocar, brúixola
 {const sv=$('plate');let on=false,a0,h0,mv,dn;const an=e=>{const r=sv.getBoundingClientRect();return Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI};
