@@ -93,7 +93,7 @@ main>section[hidden]{display:none}
 .fla{display:flex;gap:18px;margin:-2px 0 10px}.fla button{border:0;background:none;min-height:40px;padding:0;text-decoration:underline;color:var(--mut);font-size:15px}
 #fls button[aria-pressed=true],#qp button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
 .edge{text-align:center;margin:8px auto;font-weight:600;font-size:14px;color:var(--mut)}
-#q9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#q9 button{border:0;border-radius:12px;min-height:104px;padding:9px;text-align:left;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.25;overflow-wrap:break-word}#q9 .t{display:flex;justify-content:space-between;font-weight:700}#q9 [aria-pressed=true]{outline:4px solid #d8352a;outline-offset:-1px}#q9 .c{background:var(--soft);border-radius:12px;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--mut)}
+#q9{margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#q9 button{border:0;border-radius:12px;min-height:var(--ch,104px);padding:9px;text-align:left;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.25;overflow-wrap:break-word}#q9 .t{display:flex;justify-content:space-between;font-weight:700}#q9 [aria-pressed=true]{outline:4px solid #d8352a;outline-offset:-1px}#q9 .c{background:var(--soft);border-radius:12px;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--mut)}
 #qp{margin-top:14px}
 #ped{position:fixed;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;overflow:hidden;touch-action:pan-y}#ped[open]{display:flex;flex-direction:column}
 .eh{display:flex;gap:8px;align-items:center;padding:8px 12px}.eh b{flex:1;font:400 19px "Young Serif",serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eh .b{padding:8px 14px}
@@ -126,13 +126,15 @@ main>section[hidden]{display:none}
  <div class="band" style="background:var(--soft)"><div class="in"><h2 id="fnt"></h2><ul class="find" id="fnd"></ul><p id="fnn"></p></div></div>
  <div class="band"><div class="in"><h2>Les estances de casa</h2><p>Fes-ho planta per planta, sempre amb la <b>façana a dalt</b> i el <b>darrere a baix</b>. El trigrama de la casa és el mateix a totes.</p>
   <div class="pal" id="fls"></div><div class="fla" id="fla"></div>
-  <div class="seg2" id="fw"></div>
+  <h3 style="margin-top:14px">Forma de la planta</h3><div class="seg2" id="fs" style="margin-bottom:0"></div>
+  <div class="st szs" style="max-width:420px"></div><p class="mut sm" id="fst" style="margin-top:0"></p>
+  <h3 style="margin-top:22px">On és cada estança</h3><div class="seg2" id="fw"></div>
   <div class="two" style="align-items:start"><div>
-   <div id="qk"><p>Imagina la planta partida en nou caselles. Toca'n una i digues què hi ha. Si una estança n'ocupa dues, marca-la a totes dues.</p><p class="edge">Davant, la façana</p><div id="q9"></div><p class="edge">Darrere</p><div id="qp"></div></div>
+   <div id="qk"><p>Imagina la planta partida en nou caselles. Toca'n una i digues què hi ha. Si una estança n'ocupa dues, marca-la a totes dues.</p><p class="edge">Davant, la façana</p><div id="q9"></div><p class="mut sm" id="qw" hidden>En una planta tan allargada, els sectors de les cantonades surten més ajustats amb el plànol dibuixat.</p><p class="edge">Darrere</p><div id="qp"></div></div>
    <div id="dr"><svg id="plan" role="img" aria-label="Plànol de la planta dividit en vuit sectors"></svg><div class="pair mt"><button class="b" id="pop">Edita el plànol</button><button class="b o" id="pcp" hidden></button></div><p class="mut sm" id="cn"></p></div>
    </div>
    <div><div class="seg2" id="pm"></div><h3 id="rvt"></h3><ul id="rev" style="margin-top:14px"></ul><p class="mut sm">Les línies no són fronteres: el llibre diu que qui separa de debò són les parets i que els camps es barregen.</p></div></div>
-  <details class="mt"><summary>I si la casa no és quadrada?</summary><p><b>Hi falta un tros:</b> no porta mala sort. El centre es busca com si la casa fos sencera.</p><p><b>Té un afegit petit</b>, d'un quart del cos principal o menys: compta com a part del sector on cau i el centre no es mou.</p><p><b>Té forma de L:</b> el centre és a la línia que uneix els centres de les dues ales, més a prop de la gran.</p><p><b>És més ampla del darrere:</b> el centre queda entre un terç i la meitat de l'alçada, comptant des del darrere.</p><p>L'app aplica les tres primeres regles sola. Per a la resta, obre l'editor i toca «Mou el centre».</p></details></div></div>
+  <details class="mt"><summary>I si la casa no és quadrada?</summary><p><b>Hi falta un tros:</b> no porta mala sort. El centre es busca com si la casa fos sencera.</p><p><b>Té un afegit petit</b>, d'un quart del cos principal o menys: compta com a part del sector on cau i el centre no es mou.</p><p><b>Té forma de L:</b> el centre és a la línia que uneix els centres de les dues ales, més a prop de la gran.</p><p><b>És més ampla del darrere:</b> el centre queda entre un terç i la meitat de l'alçada, comptant des del darrere.</p><p>Tria forma <b>irregular</b> i l'app aplica les tres primeres regles sola, a partir de les estances que dibuixis. Per a la resta, obre l'editor i toca «Mou el centre».</p></details></div></div>
 <style>
 .ph{display:inline-block;border-radius:8px;padding:3px 11px;font-weight:700;white-space:nowrap}.pAigua{background:#14305e;color:#fff}.pFoc{background:#c5301f;color:#fff}.pFusta{background:#2b7547;color:#fff}.pTerra{background:#dba845;color:#2a1c02}.pMetall{background:#e4e8ee;color:#1f2937;box-shadow:inset 0 0 0 1px #aab2c0}
 #rem{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:20px}
@@ -247,8 +249,8 @@ dialog{border:0;border-radius:18px;padding:22px;width:min(440px,calc(100vw - 32p
 <dialog id="hdlg" aria-labelledby="hdt"><form id="hform" novalidate><h2 id="hdt">Afegeix una casa</h2><div class="f"><label for="hn">Nom</label><input id="hn" maxlength="24" autocomplete="off" placeholder="Casa, feina, segona residència"></div><p id="herr" role="alert" style="color:var(--seal);font-weight:600;min-height:1.5em;margin:8px 0"></p><div class="pair"><button class="b">Desa</button><button type="button" class="b o" id="hcan">Cancel·la</button></div></form></dialog>
 <dialog id="ped" aria-label="Editor del plànol"><div class="eh"><b id="pet"></b><button class="b o" id="pun">Desfés</button><button class="b" id="pok">Fet</button></div>
 <div id="pew"><svg id="pe" role="img" aria-label="Plànol. Arrossega les estances"></svg><div id="zm"><button data-z="1.25" aria-label="Allunya">−</button><button data-z="0">Veure-ho tot</button><button data-z=".8" aria-label="Apropa">+</button></div></div>
-<div class="ef"><div id="ea"><p id="eh1"></p><div class="pal" id="pal"></div><div class="fla" style="margin:6px 0 0"><button id="pcm"></button><button id="pct">Centre automàtic</button></div></div>
-<div id="edit" hidden><div class="eg"><select id="rt" aria-label="Tipus d'estança"></select><button class="b o" id="rdel">Treu-la</button><button class="b" id="rok">D'acord</button></div><div class="st"><div><button data-s="w-" aria-label="Menys ample">−</button><span>Ample<b id="rw"></b></span><button data-s="w+" aria-label="Més ample">+</button></div><div><button data-s="h-" aria-label="Menys llarg">−</button><span>Llarg<b id="rh"></b></span><button data-s="h+" aria-label="Més llarg">+</button></div></div><p class="mut" style="margin:0">Arrossega-la amb el dit, o estira la rodona de la cantonada.</p></div></div></dialog>
+<div class="ef"><div id="ea"><p id="eh1"></p><div class="pal" id="pal"></div><div class="fla" style="margin:6px 0 0"><button id="psh">Mida de la planta</button><button id="pcm"></button><button id="pct">Centre automàtic</button></div></div>
+<div id="esh" hidden><p>Amplada i llargada de la planta. Les estances s'hi adapten.</p><div class="st szs"></div><div class="eg" style="align-items:center"><span class="mut sm" style="flex:1">També pots estirar la rodona de la cantonada.</span><button class="b" id="shok">D'acord</button></div></div><div id="edit" hidden><div class="eg"><select id="rt" aria-label="Tipus d'estança"></select><button class="b o" id="rdel">Treu-la</button><button class="b" id="rok">D'acord</button></div><div class="st"><div><button data-s="w-" aria-label="Menys ample">−</button><span>Ample<b id="rw"></b></span><button data-s="w+" aria-label="Més ample">+</button></div><div><button data-s="h-" aria-label="Menys llarg">−</button><span>Llarg<b id="rh"></b></span><button data-s="h+" aria-label="Més llarg">+</button></div></div><p class="mut" style="margin:0">Arrossega-la amb el dit, o estira la rodona de la cantonada.</p></div></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Desfés</button></div>
 
 <script>
@@ -283,9 +285,9 @@ const gua=p=>guaY(solar(p),p.s);
 const EX={id:'ex',n:'Exemple',d:1,m:7,y:1954,s:'m'},ROOMS=['','Entrada','Dormitori','Despatx','Sala','Menjador','Cuina','Bany','Altres'],KEY='vuitcases1';
 const def=()=>({p:[],e:{},c:[],ch:'',me:'',h:0,n:0,bed:{x:76,y:66,r:0},desk:{x:236,y:226,r:90},z:{N:'Dormitori',S:'Entrada',E:'Despatx',O:'Bany'}});
 const num=(v,a,b,d)=>Number.isFinite(v)?Math.min(b,Math.max(a,v)):d;
-const newF=n=>({n,w:'q',m:[],k:null,d:[],q:Array.from({length:9},()=>[])});
-function cleanF(f){f=f&&typeof f==='object'?f:{};const m=(Array.isArray(f.m)?f.m:[]).filter(m=>m&&RT2[m.t]!==undefined&&[m.x,m.y,m.w,m.h].every(Number.isFinite)).slice(0,60).map(m=>({t:m.t,x:num(m.x,0,23,0),y:num(m.y,0,23,0),w:num(m.w,1,24,3),h:num(m.h,1,24,3)}));
- return{n:String(f.n||'Planta').slice(0,24),w:f.w==='q'||f.w==='d'?f.w:m.length?'d':'q',m,k:Array.isArray(f.k)&&f.k.length===2&&f.k.every(Number.isFinite)?f.k.map(v=>num(v,0,24,12)):null,d:(Array.isArray(f.d)?f.d:[]).filter(v=>/^[NSEO]{1,2}:(Aigua|Foc|Fusta|Terra|Metall)$/.test(v)).slice(0,60),q:Array.from({length:9},(_,i)=>Array.isArray(f.q?.[i])?f.q[i].filter(x=>RT2[x]!==undefined):[])}}
+const newF=(n,o=[7,6,10,12])=>({n,w:'q',m:[],o:o&&[...o],k:null,d:[],q:Array.from({length:9},()=>[])});
+function cleanF(f){f=f&&typeof f==='object'?f:{};const m=(Array.isArray(f.m)?f.m:[]).filter(m=>m&&RT2[m.t]!==undefined&&[m.x,m.y,m.w,m.h].every(Number.isFinite)).slice(0,60).map(m=>({t:m.t,x:num(m.x,0,29,0),y:num(m.y,0,29,0),w:num(m.w,1,30,3),h:num(m.h,1,30,3)}));
+ return{n:String(f.n||'Planta').slice(0,24),w:f.w==='q'||f.w==='d'?f.w:m.length?'d':'q',m,o:Array.isArray(f.o)&&f.o.length===4&&f.o.every(Number.isFinite)?[num(f.o[0],0,28,7),num(f.o[1],0,28,6),num(f.o[2],2,30,10),num(f.o[3],2,30,12)]:null,k:Array.isArray(f.k)&&f.k.length===2&&f.k.every(Number.isFinite)?f.k.map(v=>num(v,0,24,12)):null,d:(Array.isArray(f.d)?f.d:[]).filter(v=>/^[NSEO]{1,2}:(Aigua|Foc|Fusta|Terra|Metall)$/.test(v)).slice(0,60),q:Array.from({length:9},(_,i)=>Array.isArray(f.q?.[i])?f.q[i].filter(x=>RT2[x]!==undefined):[])}}
 function clean(o){const b=def();if(!o||typeof o!=='object')return b;const q=(k)=>({x:num(o[k]?.x,0,320,b[k].x),y:num(o[k]?.y,0,320,b[k].y),r:num(o[k]?.r,0,359,b[k].r)});
  const p=(Array.isArray(o.p)?o.p:[]).filter(e=>e&&e.id&&e.y>=1900&&e.y<=2100&&e.m>=1&&e.m<=12&&e.d>=1&&e.d<=31&&/^[mf]$/.test(e.s)).map(e=>({id:String(e.id),n:String(e.n||'').slice(0,24),d:+e.d,m:+e.m,y:+e.y,s:e.s,o:e.o===0||e.o===-1?e.o:null}));
  const c=(Array.isArray(o.c)?o.c:[]).filter(e=>e&&e.id).map(e=>({id:String(e.id),n:String(e.n||'Casa').slice(0,24),f:num(e.f,0,359,0),r:[0,1,2].map(i=>Number.isFinite(e.r?.[i])?mod(e.r[i]):null),i:num(e.i,0,9,0)|0,l:(Array.isArray(e.l)&&e.l.length?e.l.slice(0,10):[{n:'Planta baixa',m:e.m,k:e.k,d:e.d}]).map(cleanF)}));
@@ -358,7 +360,7 @@ function advice(){$('zex').hidden=JSON.stringify(S.z)!==JSON.stringify(def().z);
 $('casa').onchange=e=>{const d=e.target.dataset.z;if(e.target.value)S.z[d]=e.target.value;else delete S.z[d];advice();save()};
 // ---------- casa: trigrama
 const R=(t,x,y,w,h)=>({t,x,y,w,h});
-const EXH={id:'ex',n:'Exemple',f:270,r:[null,null,null],i:0,l:[{...newF('Planta baixa'),w:'d',m:[R('Sala',2.5,2,4.5,5),R('Entrada',7,2,2.5,2),R('Menjador',9.5,2,4,4),R('Cuina',9.5,6,4,4),R('Bany',4,7,3,3),R('Passadís',7,4,2.5,6),R('Dormitori',2.5,10,5,4),R('Dormitori',9,10,4.5,4),R('Traster',7.5,10,1.5,4)]}]};
+const EXH={id:'ex',n:'Exemple',f:270,r:[null,null,null],i:0,l:[{...newF('Planta baixa',null),w:'d',m:[R('Sala',2.5,2,4.5,5),R('Entrada',7,2,2.5,2),R('Menjador',9.5,2,4,4),R('Cuina',9.5,6,4,4),R('Bany',4,7,3,3),R('Passadís',7,4,2.5,6),R('Dormitori',2.5,10,5,4),R('Dormitori',9,10,4.5,4),R('Traster',7.5,10,1.5,4)]}]};
 const hm=()=>S.c.find(c=>c.id===S.ch)||S.c[0]||EXH,face=h=>dAt(h.f),sit=h=>dAt(ang(face(h))+180),hg=h=>byD[sit(h)],hsave=()=>{if(hm()!==EXH)save()},fl=()=>{const h=hm();h.i=Math.min(h.i,h.l.length-1);return h.l[h.i]};
 const ppl=h=>S.p.length?S.p.map(p=>[p.n,gua(p)]):h===EXH?[['Peter',4],['Mary',3],['Jacob',6]]:[];
 // fases: què la reforça, què la domina, què la debilita
@@ -412,28 +414,30 @@ $('hren').onclick=()=>hopen(hm());$('hcan').onclick=()=>$('hdlg').close();
 $('hform').onsubmit=e=>{e.preventDefault();const n=$('hn').value.trim();if(!n)return $('herr').textContent='Escriu un nom.';if(hfl)hed.n=n;else if(hed){const c=S.c.find(c=>c.id===hed.id);if(c)c.n=n}else{const c={id:'c'+Date.now().toString(36),n,f:180,r:[null,null,null],i:0,l:[newF('Planta baixa')]};S.c.push(c);S.ch=c.id;fresh()}$('hdlg').close();hsave();house()};
 $('hdel').onclick=()=>{const h=hm(),i=S.c.indexOf(h);if(i<0)return;S.c.splice(i,1);fresh();save();house();toast(h.n+' eliminada',()=>{S.c.splice(i,0,h);S.ch=h.id})};
 // ---------- casa: plantes i plànol. 1 unitat = 1 m, 20 px
-let sel=-1,ph=[],pmode='h',qs=-1,cmv=false,vb=null,uz=false;const W=24,N=48,QA=[-45,0,45,270,null,90,225,180,135];
+let sel=-1,ph=[],pmode='h',qs=-1,cmv=false,vb=null,uz=false;const W=30,N=60,QA=[-45,0,45,270,null,90,225,180,135];
 function gridOf(m){const a=Array.from({length:N},()=>new Uint8Array(N));for(const q of m)for(let y=Math.round(q.y*2);y<Math.round((q.y+q.h)*2)&&y<N;y++)for(let x=Math.round(q.x*2);x<Math.round((q.x+q.w)*2)&&x<N;x++)a[y][x]=1;return a}
 function centre(m){const a=gridOf(m);let x0=N,x1=-1,y0=N,y1=-1,U=0,cx=0,cy=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(a[y][x]){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);U++;cx+=x+.5;cy+=y+.5}
  if(!U)return{x:12,y:12,k:''};const B=(x1-x0+1)*(y1-y0+1),box={x:(x0+x1+1)/4,y:(y0+y1+1)/4};if(U===B)return{...box,k:'el punt mig de la casa'};
  if(a[y0][x0]&&a[y0][x1]&&a[y1][x0]&&a[y1][x1])return{...box,k:'el punt mig, com si la casa fos sencera'};
  let best={s:0};const H=new Int16Array(N);for(let y=0;y<N;y++){for(let x=0;x<N;x++)H[x]=a[y][x]?H[x]+1:0;for(let i=0;i<N;i++){let q=99;for(let j=i;j<N&&H[j];j++){q=Math.min(q,H[j]);const s=q*(j-i+1);if(s>best.s)best={s,x:(i+j+1)/4,y:(2*y+2-q)/4}}}}
  if(U-best.s<=best.s/4)return{x:best.x,y:best.y,k:"el del cos principal, perquè l'afegit és petit"};return{x:cx/U/2,y:cy/U/2,k:"entre les ales, més a prop de la gran"}}
-const ctr=F=>F.k?{x:F.k[0],y:F.k[1],k:"l'has posat a mà"}:centre(F.m);
+const ctr=F=>F.k?{x:F.k[0],y:F.k[1],k:"l'has posat a mà"}:F.o?{x:F.o[0]+F.o[2]/2,y:F.o[1]+F.o[3]/2,k:'el punt mig de la planta'}:centre(F.m);
+const rects=F=>F.o?[...F.m,R('',...F.o)]:F.m,frame=F=>{if(F.o)return[...F.o];if(!F.m.length)return[7,6,10,12];const[a,b,c,d]=ends(F.m);return[a,c,b-a,d-c]},ends=m=>[Math.min(...m.map(q=>q.x)),Math.max(...m.map(q=>q.x+q.w)),Math.min(...m.map(q=>q.y)),Math.max(...m.map(q=>q.y+q.h))];
 // on cau cada estança, tant si s'ha dibuixat com si s'ha marcat a les caselles
 function places(F,h){const f=ang(face(h));if(F.w==='q')return F.q.flatMap((a,i)=>i===4?[]:a.map(t=>({t,d:dAt(f+QA[i])})));const c=ctr(F);return F.m.map(q=>{const e=domin(q,c,f);return{t:q.t,d:e[0][0],sec:e[1]&&e[1][1]>=16?e[1][0]:null}})}
-function box(F,pad){const m=F.m;if(!m.length)return[6,6,12];const a=Math.min(...m.map(q=>q.x)),b=Math.max(...m.map(q=>q.x+q.w)),c=Math.min(...m.map(q=>q.y)),d=Math.max(...m.map(q=>q.y+q.h)),s=Math.max(b-a,d-c,6)+pad;return[(a+b-s)/2,(c+d-s)/2,s]}
+function box(F,pad){const m=rects(F);if(!m.length)return[6,6,12];const[a,b,c,d]=ends(m),s=Math.max(b-a,d-c,6)+pad;return[(a+b-s)/2,(c+d-s)/2,s]}
 function draw(el,F,b,on){const h=hm(),m=F.m,g=pmode==='h'||on?hg(h):gua(me()),f=ang(face(h)),c=ctr(F),X=c.x*20,Y=c.y*20,[bx,by,bs]=b.map(v=>v*20),z=bs/376,id='cp-'+el.id;el.setAttribute('viewBox',`${bx} ${by} ${bs} ${bs}`);
  let o='';if(on)for(let i=0;i<=W;i++)o+=`<path d="M${i*20} 0V${W*20}M0 ${i*20}H${W*20}" stroke="#8fa3d8" stroke-width="${.8*z}" opacity=".5"/>`;
- o+=`<clipPath id="${id}">${m.map(q=>`<rect x="${q.x*20}" y="${q.y*20}" width="${q.w*20}" height="${q.h*20}"/>`).join('')||'<rect/>'}</clipPath><g clip-path="url(#${id})">`;
+ o+=`<clipPath id="${id}">${rects(F).map(q=>`<rect x="${q.x*20}" y="${q.y*20}" width="${q.w*20}" height="${q.h*20}"/>`).join('')||'<rect/>'}</clipPath><g clip-path="url(#${id})">`;
  const ray=a=>[X+900*Math.sin(a*Math.PI/180),Y-900*Math.cos(a*Math.PI/180)];
  DIR.forEach(d=>{const a=ang(d)-f;o+=`<path d="M${X} ${Y}L${ray(a-22.5)}L${ray(a)}L${ray(a+22.5)}Z" fill="${FILL[star(g,d)]}"/>`});
- if(m.length)for(let i=0;i<8;i++)o+=`<path d="M${X} ${Y}L${ray(i*45+22.5)}" stroke="#fff" stroke-width="${2.2*z}" stroke-dasharray="${6*z} ${5*z}"/>`;o+='</g>';
+ if(F.o||m.length)for(let i=0;i<8;i++)o+=`<path d="M${X} ${Y}L${ray(i*45+22.5)}" stroke="#fff" stroke-width="${2.2*z}" stroke-dasharray="${6*z} ${5*z}"/>`;o+='</g>';
+ if(F.o)o+=`<rect x="${F.o[0]*20}" y="${F.o[1]*20}" width="${F.o[2]*20}" height="${F.o[3]*20}" fill="none" stroke="${on&&shm?'#d8352a':'#0c1f63'}" stroke-width="${5*z}" stroke-linejoin="round"/>`;
  for(const i of m.map((_,i)=>i).sort((a,b)=>(a===sel)-(b===sel))){const q=m[i],s=on&&i===sel,L=q.t.length*.58,vt=q.w*20<L*12*z&&q.h>q.w,fs=Math.max(10.5*z,Math.min(14*z,(vt?q.h:q.w)*19/L));o+=`<g data-i="${i}"><rect x="${q.x*20}" y="${q.y*20}" width="${q.w*20}" height="${q.h*20}" fill="${s?'#ffffff70':'#0000'}" stroke="${s?'#d8352a':'#0c1f63'}" stroke-width="${(s?4.500:3)*z}"/><text transform="translate(${(q.x+q.w/2)*20} ${(q.y+q.h/2)*20})${vt?' rotate(-90)':''}" y="${fs*.35}" font-size="${fs}" font-weight="700" text-anchor="middle" fill="#0c1c55" stroke="#fff" stroke-width="${3.5*z}" paint-order="stroke" stroke-linejoin="round" pointer-events="none">${esc(q.t)}</text></g>`}
- if(m.length){const k0=14*z,x0=bx+k0,x1=bx+bs-k0,y0=by+k0,y1=by+bs-k0;DIR.forEach(d=>{const a=(ang(d)-f)*Math.PI/180,x=Math.sin(a),y=-Math.cos(a),k=Math.min(x>1e-6?(x1-X)/x:x<-1e-6?(x0-X)/x:1e9,y>1e-6?(y1-Y)/y:y<-1e-6?(y0-Y)/y:1e9),s=star(g,d);o+=`<g transform="translate(${X+x*k} ${Y+y*k}) scale(${z})" pointer-events="none"><circle r="13" fill="${FILL[s]}" stroke="#fff" stroke-width="1.500"/><text y="4" font-size="11.500" font-weight="700" text-anchor="middle" fill="${TX[s]}">${d}</text></g>`});
+ if(F.o||m.length){const k0=14*z,x0=bx+k0,x1=bx+bs-k0,y0=by+k0,y1=by+bs-k0;DIR.forEach(d=>{const a=(ang(d)-f)*Math.PI/180,x=Math.sin(a),y=-Math.cos(a),k=Math.min(x>1e-6?(x1-X)/x:x<-1e-6?(x0-X)/x:1e9,y>1e-6?(y1-Y)/y:y<-1e-6?(y0-Y)/y:1e9),s=star(g,d);o+=`<g transform="translate(${X+x*k} ${Y+y*k}) scale(${z})" pointer-events="none"><circle r="13" fill="${FILL[s]}" stroke="#fff" stroke-width="1.500"/><text y="4" font-size="11.500" font-weight="700" text-anchor="middle" fill="${TX[s]}">${d}</text></g>`});
   o+=`<g transform="translate(${X} ${Y}) scale(${z})" pointer-events="none"><circle r="${on&&cmv?13:5.5}" fill="#d8352a" stroke="#fff" stroke-width="2.500"/>${on&&cmv?'<path d="M-6 0H6M0-6V6" stroke="#fff" stroke-width="2.500"/>':''}</g>`}
- else o+=`<g transform="translate(${bx+bs/2} ${by+bs/2})" text-anchor="middle" fill="currentColor"><text font-size="${17*z}" font-weight="600">Encara és buit</text><text y="${24*z}" font-size="${14*z}">${on?'Tria una estança a sota.':"Toca «Edita el plànol» per començar."}</text></g>`;
- if(on&&sel>=0){const q=m[sel];o+=`<g class="hd" transform="translate(${(q.x+q.w)*20} ${(q.y+q.h)*20}) scale(${z})"><circle r="24" fill="#0000"/><circle r="11" fill="#fff" stroke="#d8352a" stroke-width="4"/></g>`}
+ if(!m.length)o+=`<g transform="translate(${bx+bs/2} ${by+bs/2})" text-anchor="middle" fill="#0c1c55" stroke="#fff" stroke-width="${4*z}" paint-order="stroke" pointer-events="none"><text y="${32*z}" font-size="${16*z}" font-weight="600">Encara no hi ha estances</text><text y="${54*z}" font-size="${14*z}">${on?'Tria una estança a sota.':"Toca «Edita el plànol» per començar."}</text></g>`;
+ if(on&&(sel>=0||shm)){const q=shm?R('',...frame(F)):m[sel];o+=`<g class="hd" transform="translate(${(q.x+q.w)*20} ${(q.y+q.h)*20}) scale(${z})"><circle r="24" fill="#0000"/><circle r="11" fill="#fff" stroke="#d8352a" stroke-width="4"/></g>`}
  el.innerHTML=o}
 const fnext=h=>{for(let i=0;i<10;i++){const n=i?'Pis '+i:'Planta baixa';if(!h.l.some(f=>f.n===n))return n}return'Planta'};
 function plan(){const h=hm(),F=fl(),qk=F.w==='q',pers=me()===EX?'la persona':me().n;
@@ -441,47 +445,59 @@ function plan(){const h=hm(),F=fl(),qk=F.w==='q',pers=me()===EX?'la persona':me(
  $('fla').innerHTML=`<button data-a="ren">Canvia el nom de la planta</button>${h.l.length>1?'<button data-a="del">Elimina-la</button>':''}`;
  $('fw').innerHTML=[['q','Ràpid, 9 caselles'],['d','Plànol dibuixat']].map(([k,n])=>`<button data-w="${k}" aria-pressed="${k===F.w}">${n}</button>`).join('');
  $('pm').innerHTML=[['h','Segons la casa'],['p','Segons '+esc(pers)]].map(([k,n])=>`<button data-m="${k}" aria-pressed="${k===pmode}">${n}</button>`).join('');
- $('qk').hidden=!qk;$('dr').hidden=qk;if(qk)quick();else{draw($('plan'),F,box(F,3),false);const c=ctr(F),src=h.l.find(f=>f!==F&&f.m.length);$('cn').textContent=F.m.length?`El punt vermell és el centre de la planta: d'aquí surten els vuit sectors. ${F.k?"L'has posat a mà.":`L'app el calcula sola, i es mou a mesura que hi poses estances. Ara és ${c.k}.`}`:'';$('pcp').hidden=!!F.m.length||!src;if(src)$('pcp').textContent='Copia la de '+src.n}
+ const o=frame(F);$('fs').innerHTML=[['r','Rectangular'],['i','Irregular']].map(([k,n])=>`<button data-v="${k}" aria-pressed="${(k==='r')===!!F.o}">${n}</button>`).join('');document.querySelector('.szs').hidden=!F.o;for(const[k,i]of[['w',2],['h',3]])document.querySelectorAll('.sz'+k).forEach(e=>e.textContent=met(o[i]));
+ $('fst').textContent=F.o?'Llarg és de la façana al darrere. Si ja hi ha estances al plànol, s’hi adapten soles.':'La forma surt de les estances que dibuixis al plànol, per exemple en una casa en L.';$('qw').hidden=!F.o||Math.max(o[2]/o[3],o[3]/o[2])<1.8;$('q9').style.setProperty('--ch',Math.round(num(104*(F.o?o[3]/o[2]:1),92,150,104))+'px');$('q9').style.maxWidth=F.o&&o[3]/o[2]>1.4?'340px':'';
+ $('qk').hidden=!qk;$('dr').hidden=qk;if(qk)quick();else{draw($('plan'),F,box(F,3),false);const c=ctr(F),src=h.l.find(f=>f!==F&&f.m.length);$('cn').textContent=F.m.length?`El punt vermell és el centre de la planta: d'aquí surten els vuit sectors. ${F.k?"L'has posat a mà.":F.o?"L'app el posa sola al mig.":`L'app el calcula sola, i es mou a mesura que hi poses estances. Ara és ${c.k}.`}`:'';$('pcp').hidden=!!F.m.length||!src;if(src)$('pcp').textContent='Copia la de '+src.n}
  if($('ped').open)edraw();review();remedies()}
 function quick(){const h=hm(),F=fl(),g=pmode==='h'?hg(h):gua(me()),f=ang(face(h));
  $('q9').innerHTML=QA.map((a,i)=>{if(a===null)return'<div class="c">Centre</div>';const d=dAt(f+a),s=star(g,d);return`<button class="${s}" data-q="${i}" aria-pressed="${i===qs}"><span class="t"><span>${d}</span><span>${s}</span></span>${F.q[i].map(esc).join('<br>')||'<span>+ Afegeix</span>'}</button>`}).join('');
  $('qp').innerHTML=qs<0?'':`<h3>Què hi ha ${AL(dAt(f+QA[qs]))}?</h3><div class="pal">${Object.keys(RT2).map(k=>`<button data-t="${k}" aria-pressed="${F.q[qs].includes(k)}">${k}</button>`).join('')}</div>`}
 $('q9').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;qs=qs===+b.dataset.q?-1:+b.dataset.q;quick()};
 $('qp').onclick=e=>{const k=e.target.dataset.t;if(!k)return;const a=fl().q[qs],i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);quick();review();remedies();hsave()};
-$('fls').onclick=e=>{const b=e.target.closest('button');if(!b)return;const h=hm();if('fadd'in b.dataset){h.l.push({...newF(fnext(h)),w:fl().w});h.i=h.l.length-1}else h.i=+b.dataset.f;fresh();plan();hsave()};
-function fresh(){sel=-1;qs=-1;ph=[];cmv=false}
+$('fls').onclick=e=>{const b=e.target.closest('button');if(!b)return;const h=hm();if('fadd'in b.dataset){h.l.push({...newF(fnext(h),fl().o),w:fl().w});h.i=h.l.length-1}else h.i=+b.dataset.f;fresh();plan();hsave()};
+function fresh(){sb=null;shm=false;sel=-1;qs=-1;ph=[];cmv=false}
 $('fla').onclick=e=>{const a=e.target.dataset.a,h=hm(),F=fl();if(a==='ren')hopen(F,true);if(a==='del'){const i=h.i;h.l.splice(i,1);h.i=Math.max(0,i-1);fresh();plan();hsave();toast(F.n+' eliminada',()=>{h.l.splice(i,0,F);h.i=i})}};
 $('fw').onclick=e=>{const w=e.target.dataset.w,F=fl();if(!w||w===F.w)return;F.w=w;
  // el primer cop, el plànol parteix del que ja hi ha a les caselles
- if(w==='d'&&!F.m.length)F.q.forEach((a,i)=>{if(i!==4)a.forEach((t,j)=>F.m.push(R(t,6+(i%3)*4,6+(i/3|0)*4+Math.round(8*j/a.length)/2,4,Math.max(1,Math.round(8/a.length)/2))))});fresh();plan();hsave()};
-$('pcp').onclick=()=>{const F=fl(),s=hm().l.find(f=>f!==F&&f.m.length);F.m=s.m.map(q=>({...q}));F.k=s.k&&[...s.k];plan();hsave()};
+ if(w==='d'&&!F.m.length)F.q.forEach((a,i)=>{if(i!==4){const o=frame(F),rd=v=>Math.round(v*2)/2,all=o[2]<=6&&i%3===1&&!F.q[i-1].length&&!F.q[i+1].length,x=all?o[0]:rd(o[0]+(i%3)*o[2]/3),X=all?o[0]+o[2]:rd(o[0]+(i%3+1)*o[2]/3),y=o[1]+(i/3|0)*o[3]/3;a.forEach((t,j)=>{const Y=rd(y+o[3]/3*j/a.length);F.m.push(R(t,x,Y,Math.max(1,X-x),Math.max(1,rd(y+o[3]/3*(j+1)/a.length)-Y)))})}});fresh();plan();hsave()};
+$('pcp').onclick=()=>{const F=fl(),s=hm().l.find(f=>f!==F&&f.m.length);F.m=s.m.map(q=>({...q}));F.o=s.o&&[...s.o];F.k=s.k&&[...s.k];plan();hsave()};
 function review(){const h=hm(),F=fl(),g=pmode==='h'?hg(h):gua(me());let ok=0,tot=0;const L=places(F,h).map(q=>{const s=star(g,q.d),v=RT2[q.t],good=v===1?s[0]==='F':v===0?s[0]==='H':null;if(v>=0){tot++;ok+=good}return{...q,s,v,good,sx:q.sec?` També agafa part ${AL(q.sec).replace(/^a l'/,"de l'").replace(/^al /,'del ')} (${star(g,q.sec)}).`:''}}).filter(x=>x.v>=0).sort((a,b)=>a.good-b.good||SK.indexOf(b.s)-SK.indexOf(a.s));
  $('rvt').textContent=tot?`${F.n}: ${ok} de ${tot} espais ben situats`:'Aquí sortirà la lectura de cada estança';
  $('rev').innerHTML=L.map(({t,d,s,v,good,sx})=>`<li><span class="code ${s}">${s}</span><span><b>${t}, ${AL(d)}</b><br>${v===1?(good?'Ben situat. ':t==='Entrada'?'No és una bona zona per entrar-hi cada dia. ':s==='H4'?'És la zona més desfavorable i aquí s’hi passen hores. ':'S’hi passen hores en una zona desfavorable. ')+ST[s].k+'.':good?'Bon lloc: s’hi passa poca estona.':`Zona bona poc aprofitada: ${ST[s].k.toLowerCase()}.`}${sx}${pmode==='h'&&t!=='Traster'?(x=>x?`<br>Remei: <span class="ph p${x}" style="font-size:14px">${x}</span>`:'<br>Remei: no cal.')(remedy(s,d).add):''}</span></li>`).join('');
  const en=L.filter(x=>x.t==='Entrada'),pp=ppl(h);if(en.length>1&&pp.length)$('rev').insertAdjacentHTML('afterbegin',`<li><span></span><span><b>Quina entrada va millor a cadascú</b><br>${pp.map(([n,k])=>{const b=en.map(x=>[x.d,star(k,x.d)]).sort((a,b)=>SK.indexOf(a[1])-SK.indexOf(b[1]))[0];return`${esc(n)}: ${DN[b[0]]} (${b[1]})`}).join('. ')}.</span></li>`)}
 // ---------- editor a pantalla completa
 const met=v=>String(v).replace('.',',')+' m';
-function edraw(){const F=fl();if(sel>=F.m.length)sel=-1;draw($('pe'),F,vb||(vb=box(F,4.5)),true);const q=F.m[sel];$('pet').textContent=F.n;$('edit').hidden=!q;$('ea').hidden=!!q;$('pun').disabled=!ph.length;
+function edraw(){const F=fl();if(sel>=F.m.length)sel=-1;draw($('pe'),F,vb||(vb=box(F,4.5)),true);const q=F.m[sel];$('pet').textContent=F.n;$('edit').hidden=!q||shm;$('ea').hidden=!!q||shm;$('esh').hidden=!shm;$('psh').hidden=!F.o||cmv;$('pun').disabled=!ph.length;
  if(q){$('rt').value=q.t;$('rw').textContent=met(q.w);$('rh').textContent=met(q.h)}
  $('eh1').textContent=cmv?'Arrossega el dit pel plànol per moure el centre.':F.m.length?'Toca una estança per canviar-la, o afegeix-ne:':'La façana va a dalt. Afegeix la primera estança:';
- $('pal').hidden=cmv;$('pcm').textContent=cmv?'Ja està':'Mou el centre';$('pcm').hidden=!F.m.length;$('pct').hidden=!F.k}
-function seen(){if(uz)return;const F=fl(),[x,y,s]=vb||[0,0,0];if(F.m.some(q=>q.x<x+.7||q.y<y+.7||q.x+q.w>x+s-.7||q.y+q.h>y+s-.7))vb=null}
-const pkeep=()=>{const F=fl();ph.push(JSON.stringify([F.m,F.k]));ph=ph.slice(-60)},edone=()=>{seen();plan();hsave()};
+ $('pal').hidden=cmv;$('pcm').textContent=cmv?'Ja està':'Mou el centre';$('pcm').hidden=!F.m.length&&!F.o;$('pct').hidden=!F.k}
+function seen(){if(uz)return;const F=fl(),[x,y,s]=vb||[0,0,0];if(rects(F).some(q=>q.x<x+.7||q.y<y+.7||q.x+q.w>x+s-.7||q.y+q.h>y+s-.7))vb=null}
+const pkeep=()=>{const F=fl();sb=null;ph.push(JSON.stringify([F.m,F.k,F.o]));ph=ph.slice(-60)},edone=()=>{seen();plan();hsave()};
 const fitAll=()=>{uz=false;vb=null;edraw()},zoom=(k,x,y)=>{const[a,b,s]=vb,n=num(s*k,4,40,12);x??=a+s/2;y??=b+s/2;uz=true;vb=[x-(x-a)*n/s,y-(y-b)*n/s,n];edraw()};
 // si la pàgina està ampliada, l'editor s'ajusta al tros de pantalla que es veu
 const vfit=()=>{const v=window.visualViewport,e=$('ped');if(!v||!e.open)return;const z=v.scale>1.01;e.style.cssText=z?`left:${v.offsetLeft}px;top:${v.offsetTop}px;width:${v.width}px;height:${v.height}px`:''};for(const k of['resize','scroll'])window.visualViewport?.addEventListener(k,vfit);
 $('zm').onclick=e=>{const z=e.target.dataset.z;if(z==='0')fitAll();else if(z)zoom(+z)};
-const popen=()=>{sel=-1;ph=[];cmv=false;vb=null;uz=false;$('ped').showModal();vfit();edraw()};$('pop').onclick=popen;$('plan').onclick=popen;$('pok').onclick=()=>$('ped').close();$('ped').addEventListener('close',()=>{sel=-1;cmv=false;vb=null;plan()});
-$('pun').onclick=()=>{const F=fl(),v=ph.pop();if(v)[F.m,F.k]=JSON.parse(v);sel=-1;edone()};$('pct').onclick=()=>{pkeep();fl().k=null;edone()};$('pcm').onclick=()=>{cmv=!cmv;edraw()};$('rok').onclick=()=>{sel=-1;edraw()};
+// canvia la mida de la planta; les estances s'escalen sempre des de la mida inicial per no acumular arrodoniments
+let sb=null,shm=false;function shape(w,h){const F=fl();if(!sb){pkeep();sb={o:frame(F),m:F.m.map(q=>({...q}))}}const[x,y,a,b]=sb.o,rd=v=>Math.round(v*2)/2;w=num(rd(w),2,W,10);h=num(rd(h),2,W,12);const X=num(rd(x+a/2-w/2),0,W-w,0),Y=num(rd(y+b/2-h/2),0,W-h,0);
+ F.o=[X,Y,w,h];F.k=null;F.m=sb.m.map(q=>{const l=num(rd(X+(q.x-x)*w/a),0,W-1,0),t=num(rd(Y+(q.y-y)*h/b),0,W-1,0);return R(q.t,l,t,num(Math.max(1,rd(X+(q.x+q.w-x)*w/a)-l),1,W-l,1),num(Math.max(1,rd(Y+(q.y+q.h-y)*h/b)-t),1,W-t,1))})}
+document.querySelectorAll('.szs').forEach(e=>{e.innerHTML=[['w','Ample'],['h','Llarg']].map(([k,n])=>`<div><button data-z="${k}-" aria-label="Planta menys ${k==='w'?'ampla':'llarga'}">−</button><span>${n}<b class="sz${k}"></b></span><button data-z="${k}+" aria-label="Planta més ${k==='w'?'ampla':'llarga'}">+</button></div>`).join('');
+ e.addEventListener('click',v=>{const z=v.target.closest('[data-z]')?.dataset.z;if(!z)return;const o=frame(fl()),d=z[1]==='+'?.5:-.5,keep=sb;shape(o[2]+(z[0]==='w'?d:0),o[3]+(z[0]==='h'?d:0));const b=sb||keep;seen();plan();sb=b;hsave()})});
+$('fs').onclick=e=>{const v=e.target.dataset.v,F=fl();if(!v)return;sb=null;ph=[];if(v==='r')F.o=F.o||frame(F);else F.o=null;F.k=null;plan();hsave()};
+$('psh').onclick=()=>{shm=true;cmv=false;sel=-1;sb=null;edraw()};$('shok').onclick=()=>{shm=false;sb=null;edraw()};
+const popen=()=>{shm=false;sb=null;sel=-1;ph=[];cmv=false;vb=null;uz=false;$('ped').showModal();vfit();edraw()};$('pop').onclick=popen;$('plan').onclick=popen;$('pok').onclick=()=>$('ped').close();$('ped').addEventListener('close',()=>{shm=false;sb=null;sel=-1;cmv=false;vb=null;plan()});
+$('pun').onclick=()=>{const F=fl(),v=ph.pop();if(v)[F.m,F.k,F.o]=JSON.parse(v);sb=null;sel=-1;edone()};$('pct').onclick=()=>{pkeep();fl().k=null;edone()};$('pcm').onclick=()=>{cmv=!cmv;edraw()};$('rok').onclick=()=>{sel=-1;edraw()};
 $('pm').onclick=e=>{const b=e.target.closest('[data-m]');if(b){pmode=b.dataset.m;plan()}};
 $('rt').innerHTML=Object.keys(RT2).map(k=>`<option>${k}</option>`).join('');$('rt').onchange=e=>{pkeep();fl().m[sel].t=e.target.value;edone()};
 $('rdel').onclick=()=>{pkeep();fl().m.splice(sel,1);sel=-1;edone()};
 $('edit').addEventListener('click',e=>{const s=e.target.closest('[data-s]')?.dataset.s;if(!s)return;const q=fl().m[sel],k=s[0],v=num(q[k]+(s[1]==='+'?.5:-.5),1,W-(k==='w'?q.x:q.y),1);if(v!==q[k]){pkeep();q[k]=v;edone()}});
 $('ped').addEventListener('keydown',e=>{const d={ArrowLeft:[-.5,0],ArrowRight:[.5,0],ArrowUp:[0,-.5],ArrowDown:[0,.5]}[e.key];if(!d||sel<0||e.target.tagName==='SELECT')return;e.preventDefault();pkeep();const q=fl().m[sel];q.x=num(q.x+d[0],0,W-q.w,0);q.y=num(q.y+d[1],0,W-q.h,0);edone()});
 $('pal').innerHTML=Object.keys(RT2).map(k=>`<button data-t="${k}">+ ${k}</button>`).join('');
-$('pal').onclick=e=>{const t=e.target.dataset.t;if(!t)return;const F=fl(),[w,l]=t==='Entrada'?[2,2]:t==='Passadís'?[1.5,4]:RT2[t]?[4,4]:[3,2.5],a=gridOf(F.m),free=(x,y)=>{for(let j=y*2;j<(y+l)*2;j++)for(let i=x*2;i<(x+w)*2;i++)if(a[j][i])return false;return true};let at=null,bs=1e9;
+$('pal').onclick=e=>{const t=e.target.dataset.t;if(!t)return;const F=fl(),fo=frame(F),nr=F.o&&fo[2]<=6,z0=(z=>F.o?[Math.min(nr&&RT2[t]===1&&t!=='Entrada'?fo[2]:z[0],fo[2]),Math.min(z[1],fo[3])]:z)(t==='Entrada'?[2,2]:t==='Passadís'?[1.5,4]:RT2[t]?[4,4]:[3,2.5]),a=gridOf(F.m);let w,l;const free=(x,y)=>{for(let j=y*2;j<(y+l)*2;j++)for(let i=x*2;i<(x+w)*2;i++)if(a[j][i])return false;return true};let at=null,bs=1e9;
  // el lloc lliure més a prop del que ja hi ha dibuixat
- const o=F.m.length?centre(F.m):{x:12,y:12};for(let y=0;y<=W-l;y+=.5)for(let x=0;x<=W-w;x+=.5){const s=Math.hypot(x+w/2-o.x,y+l/2-o.y);if(s<bs&&free(x,y)){bs=s;at=[x,y]}}pkeep();F.m.push(R(t,...(at||[10,10]),w,l));sel=F.m.length-1;if(uz&&vb){const q=F.m[sel],[a,b,s]=vb;if(q.x<a||q.y<b||q.x+q.w>a+s||q.y+q.h>b+s)uz=false}edone()};
+ const o=F.o?ctr(F):F.m.length?centre(F.m):{x:12,y:12};// dins la planta: si no hi cap, prova mides més petites abans de posar-la a fora
+ const find=(x0,y0,x1,y1)=>{for(let y=y0;y<=y1-l;y+=.5)for(let x=x0;x<=x1-w;x+=.5){const s=Math.hypot(x+w/2-o.x,y+l/2-o.y);if(s<bs&&free(x,y)){bs=s;at=[x,y]}}};
+ if(F.o)for(const z of[z0,[Math.min(z0[0],3),z0[1]],[z0[0],Math.min(z0[1],2.5)],[Math.min(z0[0],3),Math.min(z0[1],3)],[2,2],[1.5,1.5]]){[w,l]=z;find(fo[0],fo[1],fo[0]+fo[2],fo[1]+fo[3]);if(at)break}
+ if(!at){[w,l]=z0;find(0,0,W,W)}pkeep();F.m.push(R(t,...(at||[10,10]),w,l));sel=F.m.length-1;if(uz&&vb){const q=F.m[sel],[a,b,s]=vb;if(q.x<a||q.y<b||q.x+q.w>a+s||q.y+q.h>b+s)uz=false}edone()};
 {const sv=$('pe');let k=null,pid,sx,sy,st,mv,raf=0,pin=null;const P=new Map(),sn=v=>Math.round(v*2)/2,ask=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;edraw()})};
 // metres per píxel i centre de la vista
 const geo=()=>{const r=sv.getBoundingClientRect();return{u:vb[2]/Math.min(r.width,r.height),cx:r.left+r.width/2,cy:r.top+r.height/2}},at=(X,Y)=>{const g=geo();return[vb[0]+vb[2]/2+(X-g.cx)*g.u,vb[1]+vb[2]/2+(Y-g.cy)*g.u]};
@@ -489,6 +505,7 @@ const two=()=>{const[a,b]=[...P.values()];return{d:Math.max(20,Math.hypot(a[0]-b
 sv.addEventListener('pointerdown',e=>{e.preventDefault();if(P.size>1)return;P.set(e.pointerId,[e.clientX,e.clientY]);try{sv.setPointerCapture(e.pointerId)}catch{}
  if(P.size===2){if(k&&k!=='v'&&mv)edone();k=null;const q=two();pin={d:q.d,s:vb[2],w:at(q.x,q.y)};return}
  const F=fl(),hd=e.target.closest('.hd'),rm=e.target.closest('[data-i]');mv=false;pid=e.pointerId;[sx,sy]=at(e.clientX,e.clientY);
+ if(shm){if(hd){k='o';const o=frame(F);st=[o[2],o[3]];mv=true}else{k='v';st=[...vb,e.clientX,e.clientY]}return}
  if(cmv){k='c';const c=ctr(F);st=[c.x,c.y]}else if(hd)k='h';else if(rm){k='m';sel=+rm.dataset.i}else{k='v';st=[...vb,e.clientX,e.clientY];return}
  if(k!=='c')st={...F.m[sel]};edraw()});
 sv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);
@@ -496,8 +513,9 @@ sv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.poin
  if(!k||e.pointerId!==pid)return;const F=fl();
  if(k==='v'){const X=e.clientX-st[3],Y=e.clientY-st[4],u=geo().u;if(!mv&&Math.hypot(X,Y)<8)return;mv=uz=true;vb=[num(st[0]-X*u,-20,W,0),num(st[1]-Y*u,-20,W,0),st[2]];return ask()}
  const[x,y]=at(e.clientX,e.clientY),dx=x-sx,dy=y-sy;if(!mv){if(Math.hypot(dx,dy)<.25)return;mv=true;pkeep()}
+ if(k==='o'){shape(st[0]+2*dx,st[1]+2*dy);$('esh').querySelector('.szw').textContent=met(F.o[2]);$('esh').querySelector('.szh').textContent=met(F.o[3]);return ask()}
  if(k==='c')F.k=[num(st[0]+dx,0,W,12),num(st[1]+dy,0,W,12)];else{const q=F.m[sel];if(k==='m'){q.x=num(sn(st.x+dx),0,W-q.w,0);q.y=num(sn(st.y+dy),0,W-q.h,0)}else{q.w=num(sn(st.w+dx),1,W-q.x,1);q.h=num(sn(st.h+dy),1,W-q.y,1)}}ask()});
-for(const n of['pointerup','pointercancel'])sv.addEventListener(n,e=>{if(!P.delete(e.pointerId))return;if(pin){if(!P.size)pin=null;return}if(!k||e.pointerId!==pid)return;const v=k;k=null;if(v==='v'){if(!mv&&n==='pointerup'){sel=-1;edraw()}}else if(mv)edone()});
+for(const n of['pointerup','pointercancel'])sv.addEventListener(n,e=>{if(!P.delete(e.pointerId))return;if(pin){if(!P.size)pin=null;return}if(!k||e.pointerId!==pid)return;const v=k;k=null;if(v==='o'){const b=sb;edone();sb=b;return}if(v==='v'){if(!mv&&n==='pointerup'){sel=-1;edraw()}}else if(mv)edone()});
 sv.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=at(e.clientX,e.clientY);zoom(e.deltaY>0?1.1:.91,x,y)},{passive:false})}
 // ---------- persones
 const VER={F1:'Excel·lent',F2:'Excel·lent',F3:'Molt bona',F4:'Bona',H1:'Poc satisfactòria',H2:'Dolenta',H3:'Desastrosa',H4:'Desastrosa'},SC=[['F1 F2','Excel·lent','F1'],['F3','Molt bona','F3'],['F4','Bona','F4'],['H1','Poc satisfactòria','H1'],['H2','Dolenta','H2'],['H3 H4','Desastrosa','H4']];
