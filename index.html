@@ -18,7 +18,8 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 .b{min-height:44px;border:0;border-radius:10px;padding:10px 18px;font-weight:600;background:var(--blue);color:var(--bg)}
 .b.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 select,input:not([type=range]){min-height:44px;width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
-input[type=range]{width:100%;height:44px;margin:0;accent-color:#d8352a}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#d8352a}input[type=range]:disabled{opacity:.45;pointer-events:none}
+.lr{display:flex;align-items:center;justify-content:space-between;gap:12px}.lk{flex:none;padding:8px 16px}.lk[aria-pressed=true]{background:#fff;color:#1c3fa3;box-shadow:none}
 :focus-visible{outline:3px solid #ff8d80;outline-offset:2px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);align-items:center}.mt{margin-top:24px}.mut{color:var(--mut)}.sm{font-size:14px}
 .han{font-family:"Ma Shan Zheng","Kaiti SC",serif;font-weight:400}
@@ -39,7 +40,7 @@ main>section[hidden]{display:none}
 #ex{background:#ffffff1f;border-radius:12px;padding:12px 14px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}#ex[hidden]{display:none}
 #ex .b,.white{background:#fff;color:#1c3fa3}
 #plate{width:100%;max-width:520px;display:block;margin:auto;user-select:none;-webkit-user-select:none}
-#ring{cursor:grab;touch-action:none}#ring.anim{transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+#ring{cursor:grab;touch-action:none}#plate.lock #ring{cursor:default;touch-action:auto}#ring.anim{transition:transform .5s cubic-bezier(.2,.8,.3,1)}
 #look{display:flex;gap:14px;align-items:center;margin:18px 0 4px;min-height:92px}#look .code{width:62px;height:62px;font-size:22px;box-shadow:0 0 0 2px #fff}
 #look strong{display:block;font:400 23px/1.15 "Young Serif",serif}
 #look span:last-child{line-height:1.4}
@@ -56,10 +57,10 @@ main>section[hidden]{display:none}
    <div>
     <h1 id="who"></h1><p id="whop"></p>
     <div id="look" aria-live="polite"></div>
-    <label for="head">Cap on mires: <b id="deg"></b></label>
+    <div class="lr"><label for="head">Cap on mires: <b id="deg"></b></label><button class="b o lk" data-lk="head" aria-pressed="false">Modifica</button></div>
     <input type="range" id="head" min="0" max="359" step="1">
     <div class="pair"><button class="b white" id="live" hidden>Usa la brúixola del mòbil</button></div>
-    <p class="sm" id="livep">Arrossega l'anell o toca una direcció. Per saber on mires de debò, obre la brúixola del telèfon i copia-hi els graus.</p>
+    <p class="sm" id="livep">Toca «Modifica» per girar el disc amb la barra, arrossegant l'anell o tocant una direcció. Per saber on mires de debò, obre la brúixola del telèfon i copia-hi els graus.</p>
    </div>
   </div></div></div>
 
@@ -114,7 +115,7 @@ main>section[hidden]{display:none}
   <p id="hex">Exemple del llibre: una casa Zhen, que mira a l'oest. Pots tocar-ho tot, però els canvis no es desen.</p>
   <div class="two"><svg id="hw" viewBox="-200 -222 400 444" role="img" aria-label="Roda de la casa, amb el darrere a baix"></svg>
    <div><h2 id="hv"></h2><p id="hvp"></p>
-    <label for="hf">La façana mira cap a: <b id="hfl"></b></label><input type="range" id="hf" min="0" max="359" step="1"><p class="warn" id="hwn" role="status"></p>
+    <div class="lr"><label for="hf">La façana mira cap a: <b id="hfl"></b></label><button class="b o lk" data-lk="hf" aria-pressed="false">Modifica</button></div><input type="range" id="hf" min="0" max="359" step="1"><p class="warn" id="hwn" role="status"></p>
     <details id="rdd"><summary>Mesura-ho bé, amb tres lectures</summary>
      <p>Posa't a fora, d'esquena a la façana i ben paral·lel a la paret. Aguanta la brúixola plana a l'altura de la cintura i llegeix els graus cap endavant. Repeteix-ho en dos punts més, seguint la mateixa direcció.</p>
      <div class="rd" id="rd"></div>
@@ -165,7 +166,7 @@ main>section[hidden]{display:none}
  <div class="field band" style="padding-top:14px"><div class="in"><h1>Orienta el llit i l'escriptori</h1>
   <div class="two mt" style="align-items:start">
    <div><svg id="room" viewBox="-34 -34 388 388" role="img" aria-label="Plànol de l'habitació"></svg>
-    <label for="north">La paret de dalt del plànol mira cap a: <b id="nlab"></b></label><input type="range" id="north" min="0" max="359" step="1"></div>
+    <div class="lr"><label for="north">La paret de dalt del plànol mira cap a: <b id="nlab"></b></label><button class="b o lk" data-lk="north" aria-pressed="false">Modifica</button></div><input type="range" id="north" min="0" max="359" step="1"></div>
    <div><div id="fur"></div>
     <div class="pair"><button class="b white" id="best">Troba la millor posició</button><button class="b o" id="undo" disabled>Desfés</button></div>
     <p class="sm">Busca la millor orientació paral·lela a les parets. Abans de moure mobles, tingues en compte també portes i finestres: el llibre hi insisteix, però ho explica en un altre capítol. Si el llit queda entre una porta i una finestra, tanca'n almenys una quan dormis, per evitar el corrent.</p><p class="sm">Si el dormitori és en una zona dolenta i no el pots canviar, orienta bé almenys el llit i l'escriptori.</p></div>
@@ -422,9 +423,9 @@ $('rd').addEventListener('input',e=>{const h=hm(),i=+e.target.id.slice(2),s=e.ta
 $('rd').addEventListener('click',async e=>{const b=e.target.closest('[data-grab]');if(!b)return;const i=+b.parentElement.querySelector('input').id.slice(2);try{if(await sensor()){const h=hm();h.r[i]=Math.round(hNow)%360;mean(h);house();hsave()}else $('hwn').textContent='Aquest telèfon no dona la brúixola aquí. Escriu els graus a mà.'}catch{$('hwn').textContent='No s’ha donat permís per a la brúixola. Escriu els graus a mà.'}});
 $('hf').oninput=e=>{const h=hm();h.f=+e.target.value;h.r=[null,null,null];house();hsave()};
 let hed=null,hfl=false;function hopen(h,f){hed=h||null;hfl=!!f;$('hdt').textContent=f?'Nom de la planta':h?'Canvia el nom':'Afegeix una casa';$('hn').placeholder=f?'Pis 1, golfes, soterrani':'Casa, feina, segona residència';$('hn').value=h?.n||'';$('herr').textContent='';$('hdlg').showModal()}
-$('hs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('hadd'in b.dataset)return hopen();S.ch=b.dataset.h;fresh();house();save()};
+$('hs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('hadd'in b.dataset)return hopen();un.delete('hf');locks();S.ch=b.dataset.h;fresh();house();save()};
 $('hren').onclick=()=>hopen(hm());$('hcan').onclick=()=>$('hdlg').close();
-$('hform').onsubmit=e=>{e.preventDefault();const n=$('hn').value.trim();if(!n)return $('herr').textContent='Escriu un nom.';if(hfl)hed.n=n;else if(hed){const c=S.c.find(c=>c.id===hed.id);if(c)c.n=n}else{const c={id:'c'+Date.now().toString(36),n,f:180,r:[null,null,null],i:0,l:[newF('Planta baixa')]};S.c.push(c);S.ch=c.id;fresh()}$('hdlg').close();hsave();house()};
+$('hform').onsubmit=e=>{e.preventDefault();const n=$('hn').value.trim();if(!n)return $('herr').textContent='Escriu un nom.';if(hfl)hed.n=n;else if(hed){const c=S.c.find(c=>c.id===hed.id);if(c)c.n=n}else{const c={id:'c'+Date.now().toString(36),n,f:180,r:[null,null,null],i:0,l:[newF('Planta baixa')]};S.c.push(c);S.ch=c.id;un.add('hf');locks();fresh()}$('hdlg').close();hsave();house()};
 $('hdel').onclick=()=>{const h=hm(),i=S.c.indexOf(h);if(i<0)return;S.c.splice(i,1);fresh();save();house();toast(h.n+' eliminada',()=>{S.c.splice(i,0,h);S.ch=h.id})};
 // ---------- casa: plantes i plànol. 1 unitat = 1 m, 20 px
 let sel=-1,ph=[],pmode='h',qs=-1,cmv=false,vb=null,uz=false;const W=30,N=60,QA=[-45,0,45,270,null,90,225,180,135];
@@ -611,7 +612,7 @@ $('pal8').innerHTML=DIR.map(d=>`<li><b>${d}</b><span>Palau ${PAL[d]}, fase ${G[b
 function table(){const m=gua(me());$('t4').innerHTML=`<tr><th></th>${ORD.map(g=>`<th>${G[g].n}</th>`).join('')}</tr>`+ORD.map(q=>`<tr><th>${G[q].n}</th>${ORD.map(g=>{const s=star(q,G[g].d);return`<td class="${s}">${s}</td>`}).join('')}</tr>`).join('');$('t3').innerHTML=`<tr><th></th>${ORD.map(g=>`<th>${G[g].n}<br>${g}</th>`).join('')}</tr>`+SK.map(s=>`<tr><th>${s}</th>${ORD.map(g=>`<td class="${s}${g===m?' me':''}">${dirOf(g,s)}</td>`).join('')}</tr>`).join('')}
 // ---------- disc: arrossegar, tocar, brúixola
 {const sv=$('plate');let on=false,a0,h0,mv,dn;const an=e=>{const r=sv.getBoundingClientRect();return Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI};
-sv.addEventListener('pointerdown',e=>{if(!e.target.closest('#ring'))return;on=true;mv=0;a0=an(e);h0=S.h;dn=e.target.closest('[data-d]')?.dataset.d;e.preventDefault()});
+sv.addEventListener('pointerdown',e=>{if(!un.has('head')||!e.target.closest('#ring'))return;on=true;mv=0;a0=an(e);h0=S.h;dn=e.target.closest('[data-d]')?.dataset.d;e.preventDefault()});
 addEventListener('pointermove',e=>{if(!on)return;const d=mod(an(e)-a0+180)-180;if(Math.abs(d)>3)mv=1;if(mv)turn(h0-d)});
 addEventListener('pointerup',()=>{if(!on)return;on=false;if(!mv&&dn)turn(ang(dn),true);save()});addEventListener('pointercancel',()=>on=false)}
 $('head').oninput=e=>{turn(+e.target.value);save()};
@@ -621,9 +622,12 @@ async function sensor(){if(!hOn){if(DeviceOrientationEvent.requestPermission&&aw
  addEventListener('ondeviceorientationabsolute'in window?'deviceorientationabsolute':'deviceorientation',e=>{const h=e.webkitCompassHeading??(e.absolute&&e.alpha!=null?360-e.alpha:null);if(h==null)return;hNow=mod(h+(screen.orientation?.angle||0));if(liveOn&&!$('v-bruixola').hidden)turn(hNow)});hOn=true}
  for(let i=0;i<15&&hNow==null;i++)await new Promise(r=>setTimeout(r,100));return hNow!=null}
 $('live').hidden=!HASC;$('live').onclick=async()=>{try{const ok=await sensor();liveOn=ok;$('livep').textContent=ok?'Brúixola en marxa. Aguanta el telèfon pla i lluny de metalls i aparells.':'Aquest telèfon no dona la brúixola aquí. Gira l’anell a mà.';$('live').hidden=ok}catch{$('livep').textContent='No s’ha donat permís per a la brúixola. Gira l’anell a mà.'}};
+// ---------- les barres queden bloquejades fins que es toca «Modifica»
+const un=new Set(),locks=()=>{for(const b of document.querySelectorAll('.lk')){const i=b.dataset.lk,o=un.has(i);$(i).disabled=!o;b.textContent=o?'Fet':'Modifica';b.setAttribute('aria-pressed',o)}$('plate').classList.toggle('lock',!un.has('head'))};
+document.addEventListener('click',e=>{const i=e.target.closest('.lk')?.dataset.lk;if(!i)return;un.has(i)?un.delete(i):un.add(i);locks()});
 // ---------- vistes
 const V=['bruixola','casa','espai','persones','apren'];
-function route(){const h=location.hash.slice(1),v=V.includes(h)?h:V[0];for(const x of V)$('v-'+x).hidden=x!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+function route(){un.clear();locks();const h=location.hash.slice(1),v=V.includes(h)?h:V[0];for(const x of V)$('v-'+x).hidden=x!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',route);
 function all(){chips();compass();room();casa();house();compare();people();lab();table()}
 all();route();
