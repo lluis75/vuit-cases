@@ -9,7 +9,7 @@
 /* Porcellana blanca i blau cobalt; el vermell de segell només marca el que tens al davant */
 :root{color-scheme:light dark;--field:light-dark(#1c3fa3,#122565);--bg:light-dark(#fff,#0a1130);--ink:light-dark(#101a3a,#e9eefc);--mut:light-dark(#4c5678,#aab6db);--soft:light-dark(#e8eefc,#17234f);--line:light-dark(#c6d2f1,#2c3b74);--blue:light-dark(#1c3fa3,#9db8ff);--seal:light-dark(#cf2f24,#ff7a6c);--grey:light-dark(#e6e7eb,#2a2e40)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-padding-top:16px}
+*{box-sizing:border-box;min-width:0}button,a,select,summary,label{touch-action:manipulation}[hidden]{display:none!important}html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(25px,4vw,34px)}h3{font-size:20px}p{margin:.5em 0;max-width:66ch}
@@ -95,9 +95,10 @@ main>section[hidden]{display:none}
 .edge{text-align:center;margin:8px auto;font-weight:600;font-size:14px;color:var(--mut)}
 #q9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#q9 button{border:0;border-radius:12px;min-height:104px;padding:9px;text-align:left;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.25;overflow-wrap:break-word}#q9 .t{display:flex;justify-content:space-between;font-weight:700}#q9 [aria-pressed=true]{outline:4px solid #d8352a;outline-offset:-1px}#q9 .c{background:var(--soft);border-radius:12px;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--mut)}
 #qp{margin-top:14px}
-#ped{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0}#ped[open]{display:flex;flex-direction:column}
+#ped{position:fixed;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;overflow:hidden;touch-action:pan-y}#ped[open]{display:flex;flex-direction:column}
 .eh{display:flex;gap:8px;align-items:center;padding:8px 12px}.eh b{flex:1;font:400 19px "Young Serif",serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eh .b{padding:8px 14px}
-#pe{flex:1;min-height:0;width:100%;background:var(--soft);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#pew{flex:1 1 0;min-height:0;position:relative;overflow:hidden;background:var(--soft)}#zm{position:absolute;right:10px;bottom:10px;display:flex;border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1.5px var(--line)}#zm button{min-width:46px;height:46px;border:0;background:none;font-size:23px;font-weight:600}#zm button:nth-child(2){font-size:15px;padding:0 12px;border-inline:1.5px solid var(--line)}
+#pe{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .ef{padding:8px 12px calc(12px + env(safe-area-inset-bottom,0px));height:calc(206px + env(safe-area-inset-bottom,0px));flex:none;overflow-y:auto}.ef p{margin:0 0 6px;font-size:15px}.ef .pal{margin:0;max-height:112px;overflow-y:auto}
 .st{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.st div{display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px}.st button{width:46px;height:46px;border:0;background:none;font-size:25px;font-weight:600}.st span{text-align:center;font-size:14px;line-height:1.2}.st b{display:block;font-size:16px}
 .eg{display:flex;gap:8px}.eg select{flex:1}.eg .b{padding:8px 12px}
@@ -245,7 +246,7 @@ dialog{border:0;border-radius:18px;padding:22px;width:min(440px,calc(100vw - 32p
 <p id="err" role="alert"></p><div class="pair"><button class="b">Desa</button><button type="button" class="b o" id="cancel">Cancel·la</button></div></form></dialog>
 <dialog id="hdlg" aria-labelledby="hdt"><form id="hform" novalidate><h2 id="hdt">Afegeix una casa</h2><div class="f"><label for="hn">Nom</label><input id="hn" maxlength="24" autocomplete="off" placeholder="Casa, feina, segona residència"></div><p id="herr" role="alert" style="color:var(--seal);font-weight:600;min-height:1.5em;margin:8px 0"></p><div class="pair"><button class="b">Desa</button><button type="button" class="b o" id="hcan">Cancel·la</button></div></form></dialog>
 <dialog id="ped" aria-label="Editor del plànol"><div class="eh"><b id="pet"></b><button class="b o" id="pun">Desfés</button><button class="b" id="pok">Fet</button></div>
-<svg id="pe" role="img" aria-label="Plànol. Arrossega les estances"></svg>
+<div id="pew"><svg id="pe" role="img" aria-label="Plànol. Arrossega les estances"></svg><div id="zm"><button data-z="1.25" aria-label="Allunya">−</button><button data-z="0">Veure-ho tot</button><button data-z=".8" aria-label="Apropa">+</button></div></div>
 <div class="ef"><div id="ea"><p id="eh1"></p><div class="pal" id="pal"></div><div class="fla" style="margin:6px 0 0"><button id="pcm"></button><button id="pct">Centre automàtic</button></div></div>
 <div id="edit" hidden><div class="eg"><select id="rt" aria-label="Tipus d'estança"></select><button class="b o" id="rdel">Treu-la</button><button class="b" id="rok">D'acord</button></div><div class="st"><div><button data-s="w-" aria-label="Menys ample">−</button><span>Ample<b id="rw"></b></span><button data-s="w+" aria-label="Més ample">+</button></div><div><button data-s="h-" aria-label="Menys llarg">−</button><span>Llarg<b id="rh"></b></span><button data-s="h+" aria-label="Més llarg">+</button></div></div><p class="mut" style="margin:0">Arrossega-la amb el dit, o estira la rodona de la cantonada.</p></div></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Desfés</button></div>
@@ -411,7 +412,7 @@ $('hren').onclick=()=>hopen(hm());$('hcan').onclick=()=>$('hdlg').close();
 $('hform').onsubmit=e=>{e.preventDefault();const n=$('hn').value.trim();if(!n)return $('herr').textContent='Escriu un nom.';if(hfl)hed.n=n;else if(hed){const c=S.c.find(c=>c.id===hed.id);if(c)c.n=n}else{const c={id:'c'+Date.now().toString(36),n,f:180,r:[null,null,null],i:0,l:[newF('Planta baixa')]};S.c.push(c);S.ch=c.id;fresh()}$('hdlg').close();hsave();house()};
 $('hdel').onclick=()=>{const h=hm(),i=S.c.indexOf(h);if(i<0)return;S.c.splice(i,1);fresh();save();house();toast(h.n+' eliminada',()=>{S.c.splice(i,0,h);S.ch=h.id})};
 // ---------- casa: plantes i plànol. 1 unitat = 1 m, 20 px
-let sel=-1,ph=[],pmode='h',qs=-1,cmv=false,vb=null;const W=24,N=48,QA=[-45,0,45,270,null,90,225,180,135];
+let sel=-1,ph=[],pmode='h',qs=-1,cmv=false,vb=null,uz=false;const W=24,N=48,QA=[-45,0,45,270,null,90,225,180,135];
 function gridOf(m){const a=Array.from({length:N},()=>new Uint8Array(N));for(const q of m)for(let y=Math.round(q.y*2);y<Math.round((q.y+q.h)*2)&&y<N;y++)for(let x=Math.round(q.x*2);x<Math.round((q.x+q.w)*2)&&x<N;x++)a[y][x]=1;return a}
 function centre(m){const a=gridOf(m);let x0=N,x1=-1,y0=N,y1=-1,U=0,cx=0,cy=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(a[y][x]){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);U++;cx+=x+.5;cy+=y+.5}
  if(!U)return{x:12,y:12,k:''};const B=(x1-x0+1)*(y1-y0+1),box={x:(x0+x1+1)/4,y:(y0+y1+1)/4};if(U===B)return{...box,k:'el punt mig de la casa'};
@@ -462,11 +463,15 @@ function review(){const h=hm(),F=fl(),g=pmode==='h'?hg(h):gua(me());let ok=0,tot
 const met=v=>String(v).replace('.',',')+' m';
 function edraw(){const F=fl();if(sel>=F.m.length)sel=-1;draw($('pe'),F,vb||(vb=box(F,4.5)),true);const q=F.m[sel];$('pet').textContent=F.n;$('edit').hidden=!q;$('ea').hidden=!!q;$('pun').disabled=!ph.length;
  if(q){$('rt').value=q.t;$('rw').textContent=met(q.w);$('rh').textContent=met(q.h)}
- $('eh1').textContent=cmv?'Arrossega el dit pel plànol per moure el centre.':F.m.length?'Toca una estança per canviar-la, o afegeix-ne una altra:':'La façana va a dalt. Afegeix la primera estança:';
+ $('eh1').textContent=cmv?'Arrossega el dit pel plànol per moure el centre.':F.m.length?'Toca una estança per canviar-la, o afegeix-ne:':'La façana va a dalt. Afegeix la primera estança:';
  $('pal').hidden=cmv;$('pcm').textContent=cmv?'Ja està':'Mou el centre';$('pcm').hidden=!F.m.length;$('pct').hidden=!F.k}
-function seen(){const F=fl(),[x,y,s]=vb||[0,0,0];if(F.m.some(q=>q.x<x+.7||q.y<y+.7||q.x+q.w>x+s-.7||q.y+q.h>y+s-.7))vb=null}
+function seen(){if(uz)return;const F=fl(),[x,y,s]=vb||[0,0,0];if(F.m.some(q=>q.x<x+.7||q.y<y+.7||q.x+q.w>x+s-.7||q.y+q.h>y+s-.7))vb=null}
 const pkeep=()=>{const F=fl();ph.push(JSON.stringify([F.m,F.k]));ph=ph.slice(-60)},edone=()=>{seen();plan();hsave()};
-const popen=()=>{sel=-1;ph=[];cmv=false;vb=null;$('ped').showModal();edraw()};$('pop').onclick=popen;$('plan').onclick=popen;$('pok').onclick=()=>$('ped').close();$('ped').addEventListener('close',()=>{sel=-1;cmv=false;vb=null;plan()});
+const fitAll=()=>{uz=false;vb=null;edraw()},zoom=(k,x,y)=>{const[a,b,s]=vb,n=num(s*k,4,40,12);x??=a+s/2;y??=b+s/2;uz=true;vb=[x-(x-a)*n/s,y-(y-b)*n/s,n];edraw()};
+// si la pàgina està ampliada, l'editor s'ajusta al tros de pantalla que es veu
+const vfit=()=>{const v=window.visualViewport,e=$('ped');if(!v||!e.open)return;const z=v.scale>1.01;e.style.cssText=z?`left:${v.offsetLeft}px;top:${v.offsetTop}px;width:${v.width}px;height:${v.height}px`:''};for(const k of['resize','scroll'])window.visualViewport?.addEventListener(k,vfit);
+$('zm').onclick=e=>{const z=e.target.dataset.z;if(z==='0')fitAll();else if(z)zoom(+z)};
+const popen=()=>{sel=-1;ph=[];cmv=false;vb=null;uz=false;$('ped').showModal();vfit();edraw()};$('pop').onclick=popen;$('plan').onclick=popen;$('pok').onclick=()=>$('ped').close();$('ped').addEventListener('close',()=>{sel=-1;cmv=false;vb=null;plan()});
 $('pun').onclick=()=>{const F=fl(),v=ph.pop();if(v)[F.m,F.k]=JSON.parse(v);sel=-1;edone()};$('pct').onclick=()=>{pkeep();fl().k=null;edone()};$('pcm').onclick=()=>{cmv=!cmv;edraw()};$('rok').onclick=()=>{sel=-1;edraw()};
 $('pm').onclick=e=>{const b=e.target.closest('[data-m]');if(b){pmode=b.dataset.m;plan()}};
 $('rt').innerHTML=Object.keys(RT2).map(k=>`<option>${k}</option>`).join('');$('rt').onchange=e=>{pkeep();fl().m[sel].t=e.target.value;edone()};
@@ -476,13 +481,24 @@ $('ped').addEventListener('keydown',e=>{const d={ArrowLeft:[-.5,0],ArrowRight:[.
 $('pal').innerHTML=Object.keys(RT2).map(k=>`<button data-t="${k}">+ ${k}</button>`).join('');
 $('pal').onclick=e=>{const t=e.target.dataset.t;if(!t)return;const F=fl(),[w,l]=t==='Entrada'?[2,2]:t==='Passadís'?[1.5,4]:RT2[t]?[4,4]:[3,2.5],a=gridOf(F.m),free=(x,y)=>{for(let j=y*2;j<(y+l)*2;j++)for(let i=x*2;i<(x+w)*2;i++)if(a[j][i])return false;return true};let at=null,bs=1e9;
  // el lloc lliure més a prop del que ja hi ha dibuixat
- const o=F.m.length?centre(F.m):{x:12,y:12};for(let y=0;y<=W-l;y+=.5)for(let x=0;x<=W-w;x+=.5){const s=Math.hypot(x+w/2-o.x,y+l/2-o.y);if(s<bs&&free(x,y)){bs=s;at=[x,y]}}pkeep();F.m.push(R(t,...(at||[10,10]),w,l));sel=F.m.length-1;edone()};
-{const sv=$('pe');let k=null,pid,sx,sy,st,mv,raf=0;const at=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(sv.getScreenCTM().inverse());return[p.x/20,p.y/20]},sn=v=>Math.round(v*2)/2,paint=()=>{raf=0;edraw()};
-sv.addEventListener('pointerdown',e=>{if(k)return;const F=fl(),hd=e.target.closest('.hd'),rm=e.target.closest('[data-i]');e.preventDefault();mv=false;if(cmv){k='c';const c=ctr(F);st=[c.x,c.y]}else if(hd)k='h';else if(rm){k='m';sel=+rm.dataset.i}else{sel=-1;edraw();return}
- pid=e.pointerId;try{sv.setPointerCapture(pid)}catch{}[sx,sy]=at(e);if(k!=='c')st={...F.m[sel]};edraw()});
-sv.addEventListener('pointermove',e=>{if(!k||e.pointerId!==pid)return;const F=fl(),[x,y]=at(e),dx=x-sx,dy=y-sy;if(!mv){if(Math.hypot(dx,dy)<.25)return;mv=true;pkeep()}
- if(k==='c')F.k=[num(st[0]+dx,0,W,12),num(st[1]+dy,0,W,12)];else{const q=F.m[sel];if(k==='m'){q.x=num(sn(st.x+dx),0,W-q.w,0);q.y=num(sn(st.y+dy),0,W-q.h,0)}else{q.w=num(sn(st.w+dx),1,W-q.x,1);q.h=num(sn(st.h+dy),1,W-q.y,1)}}if(!raf)raf=requestAnimationFrame(paint)});
-for(const t of['pointerup','pointercancel'])sv.addEventListener(t,e=>{if(!k||e.pointerId!==pid)return;k=null;if(mv)edone()})}
+ const o=F.m.length?centre(F.m):{x:12,y:12};for(let y=0;y<=W-l;y+=.5)for(let x=0;x<=W-w;x+=.5){const s=Math.hypot(x+w/2-o.x,y+l/2-o.y);if(s<bs&&free(x,y)){bs=s;at=[x,y]}}pkeep();F.m.push(R(t,...(at||[10,10]),w,l));sel=F.m.length-1;if(uz&&vb){const q=F.m[sel],[a,b,s]=vb;if(q.x<a||q.y<b||q.x+q.w>a+s||q.y+q.h>b+s)uz=false}edone()};
+{const sv=$('pe');let k=null,pid,sx,sy,st,mv,raf=0,pin=null;const P=new Map(),sn=v=>Math.round(v*2)/2,ask=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;edraw()})};
+// metres per píxel i centre de la vista
+const geo=()=>{const r=sv.getBoundingClientRect();return{u:vb[2]/Math.min(r.width,r.height),cx:r.left+r.width/2,cy:r.top+r.height/2}},at=(X,Y)=>{const g=geo();return[vb[0]+vb[2]/2+(X-g.cx)*g.u,vb[1]+vb[2]/2+(Y-g.cy)*g.u]};
+const two=()=>{const[a,b]=[...P.values()];return{d:Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1])),x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}};
+sv.addEventListener('pointerdown',e=>{e.preventDefault();if(P.size>1)return;P.set(e.pointerId,[e.clientX,e.clientY]);try{sv.setPointerCapture(e.pointerId)}catch{}
+ if(P.size===2){if(k&&k!=='v'&&mv)edone();k=null;const q=two();pin={d:q.d,s:vb[2],w:at(q.x,q.y)};return}
+ const F=fl(),hd=e.target.closest('.hd'),rm=e.target.closest('[data-i]');mv=false;pid=e.pointerId;[sx,sy]=at(e.clientX,e.clientY);
+ if(cmv){k='c';const c=ctr(F);st=[c.x,c.y]}else if(hd)k='h';else if(rm){k='m';sel=+rm.dataset.i}else{k='v';st=[...vb,e.clientX,e.clientY];return}
+ if(k!=='c')st={...F.m[sel]};edraw()});
+sv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pin&&P.size===2){const q=two(),s=num(pin.s*pin.d/q.d,4,40,12);vb=[0,0,s];const g=geo();vb=[pin.w[0]-(q.x-g.cx)*g.u-s/2,pin.w[1]-(q.y-g.cy)*g.u-s/2,s];uz=true;return ask()}
+ if(!k||e.pointerId!==pid)return;const F=fl();
+ if(k==='v'){const X=e.clientX-st[3],Y=e.clientY-st[4],u=geo().u;if(!mv&&Math.hypot(X,Y)<8)return;mv=uz=true;vb=[num(st[0]-X*u,-20,W,0),num(st[1]-Y*u,-20,W,0),st[2]];return ask()}
+ const[x,y]=at(e.clientX,e.clientY),dx=x-sx,dy=y-sy;if(!mv){if(Math.hypot(dx,dy)<.25)return;mv=true;pkeep()}
+ if(k==='c')F.k=[num(st[0]+dx,0,W,12),num(st[1]+dy,0,W,12)];else{const q=F.m[sel];if(k==='m'){q.x=num(sn(st.x+dx),0,W-q.w,0);q.y=num(sn(st.y+dy),0,W-q.h,0)}else{q.w=num(sn(st.w+dx),1,W-q.x,1);q.h=num(sn(st.h+dy),1,W-q.y,1)}}ask()});
+for(const n of['pointerup','pointercancel'])sv.addEventListener(n,e=>{if(!P.delete(e.pointerId))return;if(pin){if(!P.size)pin=null;return}if(!k||e.pointerId!==pid)return;const v=k;k=null;if(v==='v'){if(!mv&&n==='pointerup'){sel=-1;edraw()}}else if(mv)edone()});
+sv.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=at(e.clientX,e.clientY);zoom(e.deltaY>0?1.1:.91,x,y)},{passive:false})}
 // ---------- persones
 const VER={F1:'Excel·lent',F2:'Excel·lent',F3:'Molt bona',F4:'Bona',H1:'Poc satisfactòria',H2:'Dolenta',H3:'Desastrosa',H4:'Desastrosa'},SC=[['F1 F2','Excel·lent','F1'],['F3','Molt bona','F3'],['F4','Bona','F4'],['H1','Poc satisfactòria','H1'],['H2','Dolenta','H2'],['H3 H4','Desastrosa','H4']];
 let A='',B='';const val=v=>{const p=v[0]==='p'&&S.p.find(p=>'p'+p.id===v);return p?{n:p.n,g:gua(p)}:G[v.slice(1)]&&v[0]==='g'?{n:G[v.slice(1)].n,g:+v.slice(1)}:null};
