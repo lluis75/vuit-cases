@@ -114,7 +114,7 @@ main>section[hidden]{display:none}
 <section id="v-casa" hidden>
  <div class="field band onf" style="padding-top:14px"><div class="in"><h1>El trigrama de casa teva</h1>
   <div class="hs mt" id="hs"></div>
-  <p id="hex">Exemple del llibre: una casa Zhen, que mira a l'oest. Pots tocar-ho tot, però els canvis no es desen.</p>
+  <p style="margin:0 0 14px"><button class="b white" data-est></button></p><p id="hex">Exemple del llibre: una casa Zhen, que mira a l'oest. Pots tocar-ho tot, però els canvis no es desen.</p>
   <div class="two"><svg id="hw" viewBox="-200 -222 400 444" role="img" aria-label="Roda de la casa, amb el darrere a baix"></svg>
    <div><h2 id="hv"></h2><p id="hvp"></p>
     <div class="lr"><label for="hf">La façana mira cap a: <b id="hfl"></b></label><button class="b o lk" data-lk="hf" aria-pressed="false">Modifica</button></div><input type="range" id="hf" min="0" max="359" step="1"><p class="warn" id="hwn" role="status"></p>
@@ -128,7 +128,7 @@ main>section[hidden]{display:none}
    <div class="clue"><div><h3>Senyals del davant</h3><ul><li>L'adreça i el carrer amb més trànsit</li><li>Sovint, l'entrada principal</li><li>Les finestres grans</li><li>La sala i el menjador, les zones actives</li></ul></div><div><h3>Senyals del darrere</h3><ul><li>El pati o el jardí del darrere</li><li>El carreró posterior</li><li>Els dormitoris i la cuina, les zones tranquil·les</li></ul></div></div>
    <p class="mut sm">En pisos i oficines, la manera com estan posats els mobles també en dona pistes.</p></div></div></div></div>
  <div class="band" style="background:var(--soft)"><div class="in"><h2 id="fnt"></h2><ul class="find" id="fnd"></ul><p id="fnn"></p></div></div>
- <div class="band"><div class="in"><h2>Les estances de casa</h2><p>Fes-ho planta per planta, sempre amb la <b>façana a dalt</b> i el <b>darrere a baix</b>. El trigrama de la casa és el mateix a totes.</p>
+ <div class="band"><div class="in"><h2 id="esth">Les estances de casa</h2><p>Fes-ho planta per planta, sempre amb la <b>façana a dalt</b> i el <b>darrere a baix</b>. El trigrama de la casa és el mateix a totes.</p>
   <div class="pal" id="fls"></div><div class="fla" id="fla"></div>
   <h3 style="margin-top:14px">Forma de la planta</h3><div class="seg2" id="fs" style="margin-bottom:0"></div>
   <div id="irr" hidden><div class="pre" id="pre" role="group" aria-label="Formes ja fetes"></div><button class="b" id="pfo">Modifica la forma</button></div>
@@ -166,7 +166,7 @@ main>section[hidden]{display:none}
 </style>
 <section id="v-estrelles" hidden>
  <div class="field band onf" style="padding-top:14px"><div class="in"><h1>Estrelles voladores</h1>
-  <div class="hs" id="hs2"></div><p id="sex">Exemple del llibre: casa Zhen acabada el 1990. Els canvis no es desen.</p>
+  <div class="hs" id="hs2"></div><p style="margin:0 0 14px"><button class="b white" data-est></button></p><p id="sex">Exemple del llibre: casa Zhen acabada el 1990. Els canvis no es desen.</p>
   <div class="two"><svg id="sw" viewBox="-200 -222 400 444" role="img" aria-label="Carta d'estrelles voladores, amb el darrere a baix"></svg>
    <div id="sdat"><div><h2 id="st1"></h2><p id="st2" style="margin-bottom:0"></p></div>
     <div><label for="hy"><b>Any en què es va acabar de construir</b></label><input id="hy" inputmode="numeric" maxlength="4" placeholder="Per exemple, 1985" autocomplete="off"><div class="seg2" id="hyb" style="margin-top:10px" hidden></div><p class="sm" id="hyn" style="margin-bottom:0"></p></div>
@@ -466,7 +466,7 @@ $('hf').oninput=e=>{const h=hm();h.f=+e.target.value;h.r=[null,null,null];house(
 let hed=null,hfl=false;function hopen(h,f){hed=h||null;hfl=!!f;$('hdt').textContent=f?'Nom de la planta':h?'Canvia el nom':'Afegeix una casa';$('hn').placeholder=f?'Pis 1, golfes, soterrani':'Casa, feina, segona residència';$('hn').value=h?.n||'';$('herr').textContent='';$('hdlg').showModal()}
 $('hs').onclick=$('hs2').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('hadd'in b.dataset)return hopen();un.delete('hf');locks();S.ch=b.dataset.h;fresh();house();save()};
 $('hren').onclick=()=>hopen(hm());$('hcan').onclick=()=>$('hdlg').close();
-$('hform').onsubmit=e=>{e.preventDefault();const n=$('hn').value.trim();if(!n)return $('herr').textContent='Escriu un nom.';if(hfl)hed.n=n;else if(hed){const c=S.c.find(c=>c.id===hed.id);if(c)c.n=n}else{const c={id:'c'+Date.now().toString(36),n,f:180,y:null,b:0,sd:[],r:[null,null,null],i:0,l:[newF('Planta baixa')]};S.c.push(c);S.ch=c.id;un.add('hf');locks();fresh()}$('hdlg').close();hsave();house()};
+$('hform').onsubmit=e=>{e.preventDefault();const n=$('hn').value.trim();if(!n)return $('herr').textContent='Escriu un nom.';if(hfl)hed.n=n;else if(hed){const c=S.c.find(c=>c.id===hed.id);if(c)c.n=n}else{const c={id:'c'+Date.now().toString(36),n,f:180,y:null,b:0,sd:[],r:[null,null,null],i:0,l:[{...newF('Planta baixa'),w:S.c.length?fl().w:'q'}]};S.c.push(c);S.ch=c.id;un.add('hf');locks();fresh()}$('hdlg').close();hsave();house()};
 $('hdel').onclick=()=>{const h=hm(),i=S.c.indexOf(h);if(i<0)return;S.c.splice(i,1);fresh();save();house();toast(h.n+' eliminada',()=>{S.c.splice(i,0,h);S.ch=h.id})};
 // ---------- estrelles voladores: càlcul
 const NF={1:'Aigua',2:'Terra',3:'Fusta',4:'Fusta',5:'Terra',6:'Metall',7:'Metall',8:'Terra',9:'Foc'},SQ9=['NO','O','NE','S','N','SO','E','SE'],n9=n=>mod(n-1,9)+1;
@@ -585,7 +585,7 @@ function draw(el,F,b,on){const h=hm(),m=F.m,g=pmode==='h'||on?hg(h):gua(me()),f=
  if(on&&(shm?!wg:sel>=0)){const q=shm?R('',...frame(F)):m[sel];o+=`<g class="hd" transform="translate(${(q.x+q.w)*20} ${(q.y+q.h)*20}) scale(${z})"><circle r="24" fill="#0000"/><circle r="11" fill="#fff" stroke="#d8352a" stroke-width="4"/></g>`}
  el.innerHTML=o}
 const fnext=h=>{for(let i=0;i<10;i++){const n=i?'Pis '+i:'Planta baixa';if(!h.l.some(f=>f.n===n))return n}return'Planta'};
-function plan(){const h=hm(),F=fl(),qk=F.w==='q',pers=me()===EX?'la persona':me().n;
+function plan(){const h=hm(),F=fl(),qk=F.w==='q',hasR=h.l.some(f=>f.m.length||f.q.some(a=>a.length));for(const b of document.querySelectorAll('[data-est]'))b.textContent=hasR?'Veure les estances':'Posa les estances';$('esth').textContent=h===EXH?'Les estances de casa':'Les estances: '+h.n;const pers=me()===EX?'la persona':me().n;
  $('fls').innerHTML=h.l.map((f,i)=>`<button data-f="${i}" aria-pressed="${i===h.i}">${esc(f.n)}</button>`).join('')+(h.l.length<10?'<button data-fadd>+ Planta</button>':'');
  $('fla').innerHTML=`<button data-a="ren">Canvia el nom de la planta</button>${h.l.length>1?'<button data-a="del">Elimina-la</button>':''}`;
  $('fw').innerHTML=[['q','Ràpid, 9 caselles'],['d','Plànol dibuixat']].map(([k,n])=>`<button data-w="${k}" aria-pressed="${k===F.w}">${n}</button>`).join('');
@@ -765,6 +765,10 @@ document.addEventListener('click',e=>{const i=e.target.closest('.lk')?.dataset.l
 const V=['bruixola','casa','estrelles','espai','persones','apren'];
 function route(){un.clear();locks();const h=location.hash.slice(1),v=V.includes(h)?h:V[0];for(const x of V)$('v-'+x).hidden=x!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',route);
+// porta directament a les estances de la casa triada
+let toR=false;const goR=()=>{toR=false;$('esth').scrollIntoView({block:'start'})};
+document.addEventListener('click',e=>{if(!e.target.closest('[data-est]'))return;if($('v-casa').hidden){toR=true;location.hash='casa'}else goR()});
+addEventListener('hashchange',()=>{if(toR)goR()});
 function all(){palR();chips();compass();room();casa();house();compare();people();lab();table()}
 all();route();
 const FF=['fn','fd','fm','fy'],hot=window.claude?.hot;hot?.snapshot?.(()=>({S,A,B,L,f:$('dlg').open?{e:ed?.id||'',v:FF.map(i=>$(i).value),s:rad('sx')||'',o:$('lim').hidden?'':rad('yr')}:null}));
